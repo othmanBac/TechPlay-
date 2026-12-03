@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TECHPLAY – Learn IT, Cybersecurity &amp; Gaming</title>
+<meta name="description" content="TECHPLAY: free programming, cybersecurity, ethical hacking, Morocco and global IT learning resources, plus mini games.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#14182b;--mut:#5b6280;--a:#4f46e5;--b:#e11d74;--bd:#e3e6f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1020;--card:#171b33;--text:#eef0ff;--mut:#9aa2c8;--a:#8b85ff;--b:#ff5fa2;--bd:#262b4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1020;--card:#171b33;--text:#eef0ff;--mut:#9aa2c8;--a:#8b85ff;--b:#ff5fa2;--bd:#262b4d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:16px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+nav b{margin-right:auto;font-size:18px}nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px}nav a:hover{color:var(--a)}
+.hero{padding:56px 20px 44px;text-align:center;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,50px)}.hero p{margin:0 auto 20px;max-width:560px;opacity:.92}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;background:#fff;color:#14182b;font-weight:700;text-decoration:none;margin:4px;font-size:15px}
+section{max-width:1000px;margin:0 auto;padding:40px 20px}
+h2{font-size:28px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0 0 8px;color:var(--mut);font-size:14px}
+details{border-top:1px solid var(--bd);padding:8px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin:6px 0 2px}
+h4{margin:26px 0 10px;font-size:19px}
+input,select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--text)}
+button.s{font:inherit;padding:9px 14px;border-radius:10px;border:0;background:var(--a);color:#fff;cursor:pointer;font-weight:600;margin:2px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font:inherit}
+.ok{border-color:#16a34a!important;background:rgba(22,163,74,.18)!important}.no{border-color:#dc2626!important;background:rgba(220,38,38,.18)!important}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px}
+.tile{aspect-ratio:1;border-radius:12px;border:1px solid var(--bd);background:var(--a);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+.tile.up{background:var(--card);color:var(--text)}.tile.done{background:#16a34a;color:#fff}
+.ttt{display:grid;grid-template-columns:repeat(3,76px);gap:6px}
+.ttt .tile{aspect-ratio:auto;height:76px;font-size:34px;background:var(--bg);color:var(--text)}
+#react{height:130px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;cursor:pointer;background:#dc2626;color:#fff;user-select:none;text-align:center;padding:10px}
+#react.go{background:#16a34a}#react.wait{background:#d97706}
+.phone{background:linear-gradient(#2c3e63,#1b2744);padding:16px 14px 14px;border-radius:28px 28px 40px 40px;max-width:340px;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}.phone .lab{color:#cbd5f0;text-align:center;font:700 12px/1 system-ui,sans-serif;letter-spacing:5px;margin:0 0 10px}canvas{display:block;width:100%;image-rendering:pixelated;border:5px solid #0f172a;border-radius:8px;touch-action:none;background:#9fb08a}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:4px;justify-content:center;margin-top:8px}
+.pad button{height:44px}
+.st{font-size:14px;margin:6px 0;color:var(--text);font-weight:600}
+footer{text-align:center;color:var(--mut);padding:30px 20px 40px;font-size:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;touch-action:none}
+.g4 div{aspect-ratio:1;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff}
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px}.m3 .tile{background:var(--bg);color:var(--text)}.m3 .tile.hit{background:var(--b)}
+.hk{display:inline-block;width:32px;height:34px;margin:2px;padding:0;font-size:13px}.hk:disabled{opacity:.3}
+:root[data-theme="dark"]{--bg:#05060f;--card:rgba(20,24,52,.62);--a:#5b8cff;--b:#a855f7;--bd:rgba(120,140,255,.22)}
+body{background:radial-gradient(900px 500px at 10% -10%,rgba(91,140,255,.18),transparent),radial-gradient(800px 500px at 100% 0,rgba(168,85,247,.16),transparent),var(--bg);background-attachment:fixed}
+nav,.card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:perspective(700px) rotateX(2deg) translateY(-4px);box-shadow:0 12px 30px rgba(91,140,255,.22)}
+nav{gap:12px}nav select{padding:4px 8px}
+#q{width:min(480px,92%);padding:12px 18px;border-radius:999px;border:0;font-size:16px;color:#14182b;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;justify-content:center}.chips button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid #fff8;background:#0003;color:#fff;cursor:pointer}.chips button.on{background:#fff;color:#14182b}
+.lv{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--a);color:#fff;margin-left:6px;vertical-align:middle}
+.it a{color:var(--a);font-size:13px;font-weight:600;margin-right:10px;display:inline-block}.it .acts{margin-top:8px}.it .acts button{background:none;border:1px solid var(--bd);border-radius:8px;color:var(--text);cursor:pointer;padding:3px 9px;font-size:13px;margin-right:6px}
+.warn{border:1px solid #d97706;background:rgba(217,119,6,.15);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px}
+.upd{font-size:12px;color:var(--mut)}#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:#fff;font-size:20px;cursor:pointer;z-index:9}
+.it.hide{display:none}
+.it.hide{display:none}.opt:hover{border-color:var(--a)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[dir=rtl] .lv{margin:0 6px 0 0}[dir=rtl] .it a{margin:0 0 0 10px}[dir=rtl] .it .acts button{margin:0 0 0 6px}#lfx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden}#lfx.on{visibility:visible}
+#lfx i{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:radial-gradient(circle,var(--a),#0b0b1a 72%);transform:scale(0);transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .5s}
+#lfx.in i{transform:scale(50)}#lfx.out i{opacity:0}
+#lfx div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;opacity:0;transform:scale(.3) rotate(-8deg);transition:all .5s cubic-bezier(.2,1.5,.4,1) .25s}
+#lfx.in div{opacity:1;transform:none}#lfx.out div{opacity:0;transform:scale(1.7);filter:blur(10px);transition:all .45s}
+#lfx span{font-size:clamp(70px,18vw,140px);line-height:1;filter:drop-shadow(0 0 30px var(--a))}#lfx b{font-size:clamp(22px,5vw,40px);letter-spacing:.08em;text-shadow:0 0 24px var(--a)}
+#gaming .card:hover{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 12px 34px rgba(91,140,255,.28)}
+.hub{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin:0 0 16px;backdrop-filter:blur(12px)}
+#hb{display:flex;gap:6px;flex-wrap:wrap}.hs{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}.hs b{color:var(--a)}
+.scr{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--a);box-shadow:0 0 18px rgba(91,140,255,.35),inset 0 0 30px rgba(0,0,0,.5);background:#070a1c;max-width:340px;margin:0 auto}
+.scr canvas{border:0;border-radius:0;background:#070a1c;image-rendering:auto}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.cb{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}.cb .s{min-width:44px;height:42px}
+.tile.up{animation:flip .35s}@keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}
+.mem .tile:hover:not(.done){transform:translateY(-2px)}.mem .tile.done{animation:pop .3s}
+.m3 .tile{border-radius:50%;background:radial-gradient(circle at 50% 60%,#000 0,#1a1030 55%,var(--bg) 100%);font-size:38px;box-shadow:inset 0 6px 12px #000a;cursor:crosshair}
+.m3 .tile.hit{animation:pop .25s}@keyframes pop{50%{transform:scale(1.2)}}
+#react{box-shadow:inset 0 0 0 3px #fff3}.ttt .tile{font-weight:800}
+</style>
+</head>
+<body>
+<nav><b>⚡ TECHPLAY</b><a href="#informatique">Informatique</a><a href="#tools">Tools</a><a href="#quiz">Quiz</a><a href="#gaming">Gaming</a></nav>
+
+<header class="hero">
+  <h1>Learn it. Play it.</h1>
+  <p>A full informatique course in one page, plus six games to unwind.</p>
+  <a class="btn" href="#informatique">💻 Informatique zone</a>
+  <a class="btn" href="#gaming">🎮 Gaming zone</a>
+</header>
+
+<section id="informatique">
+  <h2>💻 Informatique Zone</h2>
+  <p class="sub">Tap any topic to expand it.</p>
+  <div class="grid" id="topics"></div>
+</section>
+
+<section id="tools">
+  <h2>🧰 Tools</h2>
+  <p class="sub">Convert number systems and check your password strength.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>🔢 Number converter</h3>
+      <input id="num" placeholder="Value" style="width:120px">
+      <select id="base"><option value="10">Decimal</option><option value="2">Binary</option><option value="16">Hex</option><option value="8">Octal</option></select>
+      <button class="s" onclick="conv()">Convert</button>
+      <p id="convOut" style="margin-top:10px;font-family:monospace;color:var(--text)"></p>
+    </div>
+    <div class="card">
+      <h3>🔐 Password strength</h3>
+      <input id="pw" type="text" placeholder="Type a test password" oninput="pwc()" style="width:100%">
+      <p id="pwOut" style="margin-top:10px;color:var(--text);font-weight:600"></p>
+    </div>
+    <div class="card">
+      <h3>📏 Storage units</h3>
+      <input id="mb" type="number" placeholder="Size in MB" oninput="un()" style="width:140px">
+      <p id="unOut" style="margin-top:10px;font-family:monospace;color:var(--text)"></p>
+    </div>
+  </div>
+</section>
+
+<div id="newSecs"></div>
+
+<section id="quiz">
+  <h2>🧠 Quiz</h2>
+  <p class="sub">10 questions on everything above.</p>
+  <div class="card" id="qbox" style="max-width:560px"></div>
+</section>
+
+<section id="gaming">
+  <h2>🎮 Gaming Zone</h2>
+  <p class="sub">Eleven mini games: memory, reflexes, strategy, words and arcade.</p>
+  <div class="grid">
+    <div class="card" data-g="sn"><h3>🐍 Snake (retro phone style)</h3><div class="phone"><div class="lab">SNAKE</div><canvas id="sn" width="252" height="196"></canvas>
+      <div class="pad"><span></span><button class="s" onclick="snDir(0,-1)">▲</button><span></span><button class="s" onclick="snDir(-1,0)">◀</button><button class="s" onclick="snStart()">▶▶</button><button class="s" onclick="snDir(1,0)">▶</button><span></span><button class="s" onclick="snDir(0,1)">▼</button></div>
+      </div><div style="margin-top:10px"><button class="s" id="snM" onclick="snMode()">Mode: Walls</button> <button class="s" onclick="snPause()">Pause</button></div><p style="margin-top:8px">Arrow keys / WASD, buttons or swipe on the screen. Space pauses. Center button restarts.</p></div>
+    <div class="card"><h3>❌ Tic-Tac-Toe (2 players)</h3><div class="st" id="ttS">Player X's turn</div><div class="ttt" id="tt"></div><button class="s" style="margin-top:10px" onclick="ttInit()">New game</button></div>
+    <div class="card"><h3>🃏 Memory match</h3><div class="st" id="memInfo">Moves: 0</div><div class="mem" id="mem"></div><button class="s" style="margin-top:10px" onclick="initMem()">New game</button></div>
+    <div class="card"><h3>⚡ Reaction test</h3><p>Click when it turns green. <span id="best"></span></p><div id="react">Click to start</div></div>
+    <div class="card" data-g="g2"><h3>🔢 2048</h3><div class="st" id="g48s">Score: 0</div><div class="g4" id="g48"></div>
+      <div class="pad"><span></span><button class="s" onclick="G48(2)">▲</button><span></span><button class="s" onclick="G48(0)">◀</button><button class="s" onclick="G48i()">↺</button><button class="s" onclick="G48(1)">▶</button><span></span><button class="s" onclick="G48(3)">▼</button></div>
+      <p style="margin-top:8px">Arrow keys, buttons or swipe. Merge equal tiles.</p></div>
+    <div class="card"><h3>🔨 Whack-a-mole</h3><div class="st" id="wmS">Press start</div><div class="m3" id="wm"></div><button class="s" style="margin-top:10px" onclick="wmStart()">Start (20 s)</button></div>
+    <div class="card"><h3>⌨️ Typing speed</h3><p id="tpT" style="color:var(--text);font-family:monospace;font-size:15px"></p>
+      <input id="tpI" placeholder="Start typing here…" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="st" id="tpS"></div><button class="s" onclick="tpNew()">New text</button></div>
+    <div class="card" data-g="hm"><h3>🔤 Hangman (tech words)</h3><div class="st" id="hmS"></div>
+      <div id="hmW" style="font:700 26px monospace;letter-spacing:4px;color:var(--text);margin:6px 0"></div><div id="hmK"></div>
+      <button class="s" style="margin-top:8px" onclick="hmInit()">New word</button></div>
+    <div class="card" data-g="te"><h3>🧱 Tetris</h3><div class="scr"><canvas id="te" width="280" height="400"></canvas></div><div class="cb" id="tc"><button class="s" data-k="l">◀</button><button class="s" data-k="rot">⟳</button><button class="s" data-k="r">▶</button><button class="s" data-k="d">▼</button><button class="s" data-k="h">⤓</button><button class="s" data-k="go">▶ New</button></div><p style="margin-top:8px">Arrows move/rotate, Space drops. Clear lines, level up.</p></div>
+    <div class="card" data-g="bo"><h3>🧨 Breakout</h3><div class="scr"><canvas id="bo" width="320" height="400"></canvas></div><p style="margin-top:8px">Move mouse, drag or use ◀ ▶. Click or Space launches the ball.</p></div>
+    <div class="card" data-g="fl"><h3>🐤 Flappy Byte</h3><div class="scr"><canvas id="fl" width="320" height="400"></canvas></div><p style="margin-top:8px">Tap, click or press Space to flap through the pipes.</p></div>
+  </div>
+</section>
+
+
+<footer>Built with ❤️ · Informatique & Gaming</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+/* ---------- Informatique content ---------- */
+var T=[
+["🖥️","Hardware",[["CPU","The processor executes instructions. Key specs: cores, threads and clock speed (GHz)."],["RAM","Fast, temporary memory for running programs. It is wiped when the power is off."],["Storage","HDD uses spinning disks; SSD uses flash memory and is much faster."],["GPU","Specialised for parallel work: graphics, video, AI training."],["Motherboard & PSU","The board connects all components; the power supply feeds them."],["Input / output","Keyboard, mouse, scanner (input); screen, printer, speakers (output)."]]],
+["⚙️","Software & OS",[["Operating system","Manages hardware and programs: Windows, macOS, Linux, Android, iOS."],["Kernel","The core of the OS: handles memory, processes and devices."],["Files & folders","Data is organised in a tree of directories with extensions like .txt, .jpg, .pdf."],["Application vs system software","Apps serve users (browser, Word); system software runs the machine (drivers, OS)."],["Open source","Source code is public and modifiable, e.g. Linux, Firefox, VS Code."]]],
+["🔢","Data & number systems",[["Bit & byte","A bit is 0 or 1; 8 bits make a byte."],["Binary","Base 2, the language of computers. Example: 13 = 1101."],["Hexadecimal","Base 16 (0–9, A–F). Compact way to write binary: 255 = FF."],["Units","1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB."],["Encoding","ASCII and Unicode map characters to numbers. UTF-8 is the web standard."]]],
+["🧮","Algorithms & programming",[["Algorithm","A finite sequence of clear steps that solves a problem."],["Variables & types","Named storage for data: integers, floats, strings, booleans."],["Control flow","Conditions (if/else) and loops (for/while) decide what runs and how often."],["Functions","Reusable blocks of code that take inputs and return results."],["Data structures","Arrays, lists, stacks, queues, trees, hash tables and graphs."],["Sorting & searching","Bubble sort is simple but slow; merge sort and quicksort are faster. Binary search needs sorted data."],["Complexity","Big-O describes how run time grows: O(1), O(log n), O(n), O(n²)."],["Languages","Python (easy, versatile), JavaScript (web), Java/C# (apps), C/C++ (performance), SQL (data)."]]],
+["🌐","Web development",[["HTML","Defines the structure and content of a page."],["CSS","Controls layout, colours and fonts; Flexbox and Grid for responsive design."],["JavaScript","Makes pages interactive; runs in the browser and on servers (Node.js)."],["Front-end vs back-end","Front-end is what users see; back-end handles servers, logic and databases."],["HTTP & HTTPS","The protocol of the web; HTTPS adds encryption."],["Frameworks","React, Vue, Django, Laravel speed up development."]]],
+["🛰️","Networks & Internet",[["LAN / WAN","A local network (home, school) versus a wide one (Internet)."],["IP address","A device’s address: IPv4 like 192.168.1.1, IPv6 for many more devices."],["DNS","Translates names like example.com into IP addresses."],["Router & switch","A router connects networks; a switch connects devices inside one."],["Wi-Fi & Ethernet","Wireless versus cable: cable is usually faster and more stable."],["TCP/IP model","Layers: application, transport, internet, link."],["Cloud","Renting servers, storage and services over the Internet."]]],
+["🗄️","Databases",[["Relational DB","Data in tables with rows and columns: MySQL, PostgreSQL, SQLite."],["SQL basics","SELECT reads, INSERT adds, UPDATE changes, DELETE removes data."],["Keys","A primary key identifies a row; a foreign key links two tables."],["NoSQL","Flexible stores like MongoDB (documents) or Redis (key-value)."]]],
+["🛡️","Cybersecurity",[["Strong passwords","Long, unique, with a password manager; never reuse them."],["2FA","A second proof of identity, like an app code, blocks most account theft."],["Phishing","Fake messages that steal data: check sender and links before clicking."],["Malware","Viruses, ransomware, spyware. Keep systems updated and use antivirus."],["Encryption","Scrambles data so only key holders can read it."],["Backups","Follow 3-2-1: three copies, two media types, one offsite."]]],
+["🤖","AI & emerging tech",[["Artificial intelligence","Machines performing tasks that normally need human intelligence."],["Machine learning","Models learn patterns from data instead of fixed rules."],["LLMs","Large language models generate text and code, e.g. Claude."],["IoT","Everyday objects connected to the Internet: sensors, cameras, thermostats."],["Blockchain","A shared, tamper-resistant ledger behind cryptocurrencies."]]],
+["💼","Careers & learning",[["Roles","Developer, network engineer, data analyst, cybersecurity analyst, designer, DevOps."],["How to start","Pick one language, build small projects, then share them on GitHub."],["Good habits","Read documentation, practise daily, learn Git, ask good questions."],["Free resources","freeCodeCamp, MDN Web Docs, CS50, Khan Academy."]]]
+];
+$('topics').innerHTML=T.map(function(t){return '<div class="card"><h3>'+t[0]+' '+t[1]+'</h3>'+t[2].map(function(i){return '<details><summary>'+i[0]+'</summary><p>'+i[1]+'</p></details>'}).join('')+'</div>'}).join('');
+
+/* ---------- Tools ---------- */
+function conv(){var v=parseInt($('num').value.trim(),+$('base').value);
+ $('convOut').innerHTML=isNaN(v)||v<0?'Invalid value':'Dec: '+v+'<br>Bin: '+v.toString(2)+'<br>Hex: '+v.toString(16).toUpperCase()+'<br>Oct: '+v.toString(8);}
+function pwc(){var p=$('pw').value,s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^\w]/.test(p))s++;
+ var L=['Very weak','Weak','Fair','Good','Strong','Excellent'];$('pwOut').textContent=p?L[s]+' ('+s+'/5)':'';}
+function un(){var m=parseFloat($('mb').value);$('unOut').innerHTML=isNaN(m)?'':m+' MB<br>= '+(m*1024)+' KB<br>= '+(m/1024).toFixed(4)+' GB<br>= '+(m*1024*1024).toLocaleString()+' bytes';}
+
+/* ---------- Quiz ---------- */
+var Q=[["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Core Power Utility"],0],
+["Which language styles web pages?",["Python","CSS","SQL"],1],
+["How many bits in a byte?",["4","8","16"],1],
+["Binary 1101 equals which decimal?",["11","12","13"],2],
+["Which device translates domain names to IPs?",["DNS","Switch","GPU"],0],
+["Which SQL command reads data?",["INSERT","SELECT","DELETE"],1],
+["What does 2FA add to a login?",["A second proof of identity","A faster connection","More storage"],0],
+["Which is faster storage?",["HDD","SSD","Floppy disk"],1],
+["Fake emails that steal data are called…",["Phishing","Caching","Routing"],0],
+["Which complexity grows fastest?",["O(log n)","O(n)","O(n²)"],2]];
+var qi=0,sc=0;
+function showQ(){var b=$('qbox');
+ if(qi>=Q.length){b.innerHTML='<h3>Score: '+sc+'/'+Q.length+'</h3><p>'+(sc>=8?'Excellent work! 🏆':sc>=5?'Good job, keep going! 👍':'Review the topics and retry! 📚')+'</p><button class="s" onclick="qi=0;sc=0;showQ()">Retry</button>';return;}
+ var it=Q[qi];b.innerHTML='<p class="st">Question '+(qi+1)+' of '+Q.length+'</p><p style="color:var(--text);font-weight:700">'+it[0]+'</p>';
+ it[1].forEach(function(t,i){var x=document.createElement('button');x.className='opt';x.textContent=t;
+  x.onclick=function(){var a=b.querySelectorAll('.opt');a.forEach(function(y){y.disabled=true});a[it[2]].classList.add('ok');
+   if(i===it[2])sc++;else x.classList.add('no');setTimeout(function(){qi++;showQ()},900)};b.appendChild(x);});}
+showQ();
+
+/* ---------- Memory ---------- */
+var ic=['🚀','🎧','👾','🕹️','💎','🔥','🧩','🎲'],f1=null,lk=false,mv=0,pr=0;
+function initMem(){var d=ic.concat(ic).sort(function(){return Math.random()-.5}),m=$('mem');m.innerHTML='';mv=0;pr=0;f1=null;lk=false;$('memInfo').textContent='Moves: 0';
+ d.forEach(function(c){var t=document.createElement('div');t.className='tile';t.textContent='?';
+  t.onclick=function(){if(lk||t===f1||t.classList.contains('done'))return;t.classList.add('up');t.textContent=c;
+   if(!f1){f1=t;return}mv++;$('memInfo').textContent='Moves: '+mv;
+   if(f1.textContent===c){f1.classList.add('done');t.classList.add('done');f1=null;if(++pr===ic.length)$('memInfo').textContent='🎉 Won in '+mv+' moves!'}
+   else{lk=true;var a=f1;f1=null;setTimeout(function(){a.classList.remove('up');a.textContent='?';t.classList.remove('up');t.textContent='?';lk=false},700)}};
+  m.appendChild(t)})}
+initMem();
+
+/* ---------- Reaction ---------- */
+var r=$('react'),rs='idle',t0=0,tm=null,bst=null;
+r.onclick=function(){
+ if(rs==='idle'){rs='wait';r.className='wait';r.textContent='Wait for green…';tm=setTimeout(function(){rs='go';r.className='go';r.textContent='CLICK!';t0=performance.now()},1000+Math.random()*2500)}
+ else if(rs==='wait'){clearTimeout(tm);rs='idle';r.className='';r.textContent='Too soon! Click to retry'}
+ else{var ms=Math.round(performance.now()-t0);rs='idle';r.className='';r.textContent=ms+' ms – click to retry';if(bst===null||ms<bst){bst=ms;$('best').textContent='Best: '+bst+' ms'}}};
+
+/* ---------- Click speed ---------- */
+var cn=0,cr=false;
+function cps(){var b=$('cpsB');if(!cr){cr=true;cn=1;b.textContent='Click! (1)';$('cpsS').textContent='Go!';
+  setTimeout(function(){cr=false;$('cpsS').textContent=(cn/5).toFixed(1)+' clicks/sec ('+cn+' clicks)';b.textContent='Start again'},5000)}
+ else{cn++;b.textContent='Click! ('+cn+')'}}
+
+/* ---------- Guess ---------- */
+var tg=Math.ceil(Math.random()*100),tr=0;
+function gn(){tg=Math.ceil(Math.random()*100);tr=0;$('gO').textContent='New number picked!';$('gi').value=''}
+function gs(){var v=parseInt($('gi').value,10);if(isNaN(v))return;tr++;
+ $('gO').textContent=v===tg?'🎉 Correct in '+tr+' tries!':(v<tg?'Higher ⬆️':'Lower ⬇️')+' (try '+tr+')'}
+
+/* ---------- Tic-tac-toe ---------- */
+var bd,over,W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function win(p){return W.some(function(l){return l.every(function(i){return bd[i]===p})})}
+function ttDraw(){var g=$('tt');g.innerHTML='';bd.forEach(function(v,i){var c=document.createElement('div');c.className='tile';c.textContent=v;c.onclick=function(){ttPlay(i)};g.appendChild(c)})}
+function ttInit(){bd=Array(9).fill('');over=false;$('ttS').textContent='Your turn (X)';ttDraw()}
+function ttPlay(i){if(over||bd[i])return;bd[i]='X';
+ if(win('X')){over=true;$('ttS').textContent='🎉 You win!'}
+ else if(bd.every(Boolean)){over=true;$('ttS').textContent='Draw'}
+ else{var m=best('O')||best('X');if(m===null){var e=bd.map(function(v,k){return v?-1:k}).filter(function(k){return k>=0});m=bd[4]?e[Math.floor(Math.random()*e.length)]:4}
+  bd[m]='O';if(win('O')){over=true;$('ttS').textContent='Computer wins 🤖'}else if(bd.every(Boolean)){over=true;$('ttS').textContent='Draw'}}
+ ttDraw()}
+function best(p){for(var i=0;i<9;i++){if(!bd[i]){bd[i]=p;var w=win(p);bd[i]='';if(w)return i}}return null}
+ttInit();
+
+/* ---------- Snake (retro LCD) ---------- */
+var cv=$('sn'),cx=cv.getContext('2d'),C=12,CW=21,CH=15,OY=16,BG='#9fb08a',FG='#1d2a17';
+var sk=[],dx=1,dy=0,q=[],fd,bn=null,bt=0,sct=0,eat=0,lv=1,hi=0,tmr=null,wrap=false,run=false,paused=false,dead=false,fr=0,ac=null;
+try{hi=+localStorage.getItem('snHi')||0}catch(e){}
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function free(){var c;do{c={x:Math.floor(Math.random()*CW),y:Math.floor(Math.random()*CH)}}while(sk.some(function(s){return s.x===c.x&&s.y===c.y})||(fd&&fd.x===c.x&&fd.y===c.y)||(bn&&bn.x===c.x&&bn.y===c.y));return c}
+function snStart(){sk=[{x:8,y:7},{x:7,y:7},{x:6,y:7}];dx=1;dy=0;q=[];bn=null;sct=0;eat=0;lv=1;dead=false;paused=false;run=true;fd=null;fd=free();clearTimeout(tmr);loop();beep(660,.08)}
+function delay(){return Math.max(55,140-(lv-1)*12)}
+function loop(){tick();if(run&&!paused&&!dead)tmr=setTimeout(loop,delay())}
+function snMode(){wrap=!wrap;$('snM').textContent='Mode: '+(wrap?'Wrap-around':'Walls');if(run)snStart();else sdraw()}
+function snPause(){if(!run||dead)return;paused=!paused;if(!paused)loop();else sdraw()}
+function snDir(x,y){if(!run||dead){snStart()}var l=q.length?q[q.length-1]:{x:dx,y:dy};if((x===-l.x&&y===-l.y)||(x===l.x&&y===l.y))return;if(q.length<3)q.push({x:x,y:y})}
+function tick(){fr++;if(!run||paused||dead){sdraw();return}
+ if(q.length){var n=q.shift();dx=n.x;dy=n.y}
+ var h={x:sk[0].x+dx,y:sk[0].y+dy};
+ if(wrap){h.x=(h.x+CW)%CW;h.y=(h.y+CH)%CH}
+ var f=h.x===fd.x&&h.y===fd.y,b=bn&&h.x===bn.x&&h.y===bn.y,body=(f||b)?sk:sk.slice(0,-1);
+ if(h.x<0||h.y<0||h.x>=CW||h.y>=CH||body.some(function(s){return s.x===h.x&&s.y===h.y})){dead=true;beep(120,.4);if(sct>hi){hi=sct;try{localStorage.setItem('snHi',hi)}catch(e){}}sdraw();return}
+ sk.unshift(h);
+ if(f){sct+=7;eat++;lv=Math.floor(eat/5)+1;beep(880,.06);fd=free();if(eat%5===0){bn=free();bt=40}}
+ else if(b){sct+=bt+5;bn=null;beep(1200,.12)}
+ else sk.pop();
+ if(bn&&--bt<=0)bn=null;
+ sdraw()}
+function px(x,y,w){cx.fillRect(x,y,w,w)}
+function sdraw(){cx.fillStyle=BG;cx.fillRect(0,0,252,196);cx.fillStyle=FG;cx.font='bold 10px monospace';cx.textBaseline='middle';
+ cx.textAlign='left';cx.fillText('SCORE '+String(sct).padStart(4,'0'),3,8);cx.textAlign='right';cx.fillText('HI '+hi+'  LV'+lv,249,8);
+ if(bn){cx.fillRect(100,5,Math.round(bt*1.2/1)>0?Math.min(48,bt*1.2):0,6)}
+ cx.fillRect(0,OY-2,252,1);cx.strokeStyle=FG;cx.lineWidth=1;cx.strokeRect(.5,OY-.5,251,CH*C+.5);
+ if(fd){var fx=fd.x*C,fy=fd.y*C+OY;if(fr%2||!run){px(fx+4,fy+1,4);px(fx+4,fy+7,4);px(fx+1,fy+4,4);px(fx+7,fy+4,4)}else{px(fx+3,fy+3,6)}}
+ if(bn){var bx=bn.x*C,by=bn.y*C+OY;if(fr%2){cx.strokeRect(bx+1.5,by+1.5,9,9);px(bx+4,by+4,4)}else{px(bx+2,by+2,8)}}
+ sk.forEach(function(s,i){var x=s.x*C,y=s.y*C+OY;if(i===0){px(x+1,y+1,10);cx.fillStyle=BG;px(x+(dx>0?7:dx<0?2:3),y+(dy>0?7:dy<0?2:3),2);px(x+(dx>0?7:dx<0?2:7),y+(dy>0?7:dy<0?2:3),2);cx.fillStyle=FG}else{px(x+2,y+2,8);cx.clearRect(0,0,0,0)}});
+ cx.textAlign='center';cx.font='bold 14px monospace';
+ var msg=!run?'PRESS ARROW KEY':dead?'GAME OVER':paused?'PAUSED':'';
+ if(msg){cx.fillStyle=BG;cx.fillRect(26,OY+CH*C/2-16,200,32);cx.fillStyle=FG;cx.strokeRect(27.5,OY+CH*C/2-14.5,197,29);cx.fillText(msg,126,OY+CH*C/2+1)}}
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||window.AG!=='sn')return;
+ var k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
+ if(k){if(run&&!dead)e.preventDefault();snDir(k[0],k[1])}else if(e.key===' '||e.key==='p'){if(run&&!dead){e.preventDefault();snPause()}}});
+var ts=null;cv.addEventListener('touchstart',function(e){var t=e.touches[0];ts={x:t.clientX,y:t.clientY}},{passive:true});
+cv.addEventListener('touchend',function(e){if(!ts)return;var t=e.changedTouches[0],ax=t.clientX-ts.x,ay=t.clientY-ts.y;ts=null;
+ if(Math.abs(ax)<12&&Math.abs(ay)<12){snPause();return}
+ if(Math.abs(ax)>Math.abs(ay))snDir(ax>0?1:-1,0);else snDir(0,ay>0?1:-1)},{passive:true});
+sk=[{x:8,y:7},{x:7,y:7},{x:6,y:7}];fd={x:14,y:7};sdraw();
+
+/* ---------- More games ---------- */
+window.AG='';document.addEventListener('pointerdown',function(e){var c=e.target.closest('[data-g]');window.AG=c?c.dataset.g:''});
+/* 2048 */
+var g48,s48=0;
+function G48i(){g48=Array(16).fill(0);s48=0;g48a();g48a();g48d()}
+function g48a(){var e=[];g48.forEach(function(v,i){if(!v)e.push(i)});if(e.length)g48[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+function g48l(a){var r=a.filter(Boolean),o=[];for(var i=0;i<r.length;i++){if(r[i]===r[i+1]){o.push(r[i]*2);s48+=r[i]*2;i++}else o.push(r[i])}while(o.length<4)o.push(0);return o}
+function G48(d){var n=g48.slice(),s0=s48;
+ for(var i=0;i<4;i++){var ix=[0,1,2,3].map(function(j){return d<2?i*4+j:j*4+i});if(d%2)ix.reverse();var o=g48l(ix.map(function(k){return g48[k]}));ix.forEach(function(k,j){n[k]=o[j]})}
+ if(n.join()!==g48.join()){g48=n;g48a();g48d()}else s48=s0}
+function g48d(){var el=document.getElementById('g48');el.innerHTML=g48.map(function(v){var h=v?30+Math.log2(v)*26:0;return '<div style="'+(v?'background:hsl('+h+',65%,48%);':'')+(v>=1024?'font-size:17px':'')+'">'+(v||'')+'</div>'}).join('');
+ var st='Score: '+s48,dead=g48.every(Boolean);if(dead)for(var i=0;i<16;i++){var x=i%4,y=(i/4)|0;if((x<3&&g48[i]===g48[i+1])||(y<3&&g48[i]===g48[i+4]))dead=false}
+ if(g48.indexOf(2048)>-1)st+=' 🎉 2048!';else if(dead)st+=' – Game over';$('g48s').textContent=st}
+document.addEventListener('keydown',function(e){if(window.AG!=='g2')return;var k={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];if(k!==undefined){e.preventDefault();G48(k)}});
+var t48=null,e48=$('g48');e48.addEventListener('touchstart',function(e){var t=e.touches[0];t48={x:t.clientX,y:t.clientY}},{passive:true});
+e48.addEventListener('touchend',function(e){if(!t48)return;var t=e.changedTouches[0],ax=t.clientX-t48.x,ay=t.clientY-t48.y;t48=null;if(Math.abs(ax)<15&&Math.abs(ay)<15)return;
+ if(Math.abs(ax)>Math.abs(ay))G48(ax>0?1:0);else G48(ay>0?3:2)},{passive:true});
+G48i();
+/* Whack-a-mole */
+var wmM=-1,wmSc=0,wmT=0,wmI=null,wmC=null,wmH=[];
+for(var wi=0;wi<9;wi++){(function(i){var t=document.createElement('div');t.className='tile';t.onclick=function(){if(wmI&&wmM===i){wmSc++;wmM=-1;t.classList.add('hit');wmH.forEach(function(x){if(x!==t)x.textContent=''});$('wmS').textContent='Score: '+wmSc+' · '+wmT+' s'}};$('wm').appendChild(t);wmH.push(t)})(wi)}
+function wmStart(){clearInterval(wmI);clearInterval(wmC);wmSc=0;wmT=20;$('wmS').textContent='Score: 0 · 20 s';
+ wmI=setInterval(function(){wmH.forEach(function(t){t.textContent='';t.classList.remove('hit')});wmM=Math.floor(Math.random()*9);wmH[wmM].textContent='👾'},700);
+ wmC=setInterval(function(){wmT--;$('wmS').textContent='Score: '+wmSc+' · '+wmT+' s';if(wmT<=0){clearInterval(wmI);clearInterval(wmC);wmI=null;wmM=-1;wmH.forEach(function(t){t.textContent='';t.classList.remove('hit')});$('wmS').textContent='Time up! Final score: '+wmSc}},1000)}
+/* Rock Paper Scissors */
+var rpW=0,rpL=0,rpD=0,rpN=['✊ Rock','✋ Paper','✌️ Scissors'];
+function rps(m){var c=Math.floor(Math.random()*3),r=(m-c+3)%3;if(r===0)rpD++;else if(r===1)rpW++;else rpL++;
+ $('rpR').innerHTML='You: '+rpN[m]+'<br>Computer: '+rpN[c]+'<br><b>'+(r===0?'Draw':r===1?'You win! 🎉':'Computer wins 🤖')+'</b>';$('rpS').textContent='Wins '+rpW+' · Losses '+rpL+' · Draws '+rpD}
+/* Typing */
+var tpTx=['The quick brown fox jumps over the lazy dog','A database stores data in tables with rows and columns','Every program is a list of clear steps for the computer','Strong passwords are long and unique for each account','The internet connects millions of devices around the world','Practice every day and your code will keep getting better'],tp0=0,tpC='';
+function tpNew(){var o;do{o=tpTx[Math.floor(Math.random()*tpTx.length)]}while(o===tpC);tpC=o;$('tpT').textContent=o;$('tpI').value='';tp0=0;$('tpS').textContent='Timer starts when you type'}
+$('tpI').addEventListener('input',function(){if(!tp0)tp0=performance.now();var v=this.value;
+ if(v===tpC){var m=(performance.now()-tp0)/60000;$('tpS').textContent='✅ '+Math.round(tpC.length/5/m)+' WPM';tp0=0}
+ else if(tpC.indexOf(v)!==0)$('tpS').textContent='❌ Typo, fix it to continue'; else $('tpS').textContent=v.length+' / '+tpC.length})
+tpNew();
+/* Hangman */
+var hmL=['PYTHON','NETWORK','ALGORITHM','DATABASE','KEYBOARD','BROWSER','PROCESSOR','ENCRYPTION','JAVASCRIPT','FIREWALL','COMPILER','BINARY','SERVER','VARIABLE','INTERNET'],hmWd,hmG,hmE;
+function hmInit(){hmWd=hmL[Math.floor(Math.random()*hmL.length)];hmG=[];hmE=0;var k=$('hmK');k.innerHTML='';
+ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(c){var b=document.createElement('button');b.className='s hk';b.textContent=c;b.dataset.c=c;b.onclick=function(){hmP(c)};k.appendChild(b)});hmD()}
+function hmP(c){if(hmE>=6||hmWd.split('').every(function(x){return hmG.indexOf(x)>-1})||hmG.indexOf(c)>-1)return;hmG.push(c);if(hmWd.indexOf(c)<0)hmE++;hmD()}
+function hmD(){var w=hmWd.split('').map(function(x){return hmG.indexOf(x)>-1||hmE>=6?x:'_'}).join(' '),won=hmWd.split('').every(function(x){return hmG.indexOf(x)>-1});
+ $('hmW').textContent=w;$('hmS').textContent=won?'🎉 You got it!':hmE>=6?'💀 Game over':'Lives: '+'❤️'.repeat(6-hmE)+'🖤'.repeat(hmE);
+ $('hmK').querySelectorAll('button').forEach(function(b){b.disabled=hmG.indexOf(b.dataset.c)>-1||won||hmE>=6})}
+document.addEventListener('keydown',function(e){if(window.AG==='hm'&&/^[a-z]$/i.test(e.key))hmP(e.key.toUpperCase())});
+hmInit();
+</script>
+<script>
+/* ===== TECHPLAY expansion ===== */
+var UPD="Dec 2026";
+function L(n,u){return [n,u]}
+var S=[
+["learn","📚","Learn programming","Free official docs and a path for each language. Levels: B=Beginner, I=Intermediate, A=Advanced.",[
+["html","HTML, CSS & JavaScript","B","Build any website. Path: HTML → CSS (Flexbox/Grid) → JS basics → DOM → fetch/APIs. Projects: portfolio page, to-do app, weather widget.",[L("MDN Learn","https://developer.mozilla.org/en-US/docs/Learn_web_development"),L("javascript.info","https://javascript.info"),L("freeCodeCamp","https://www.freecodecamp.org")]],
+["py","Python","B","Easy, versatile: scripting, data, AI, automation. Path: syntax → functions → files → OOP → libraries. Projects: calculator, quiz game, file organiser.",[L("Official tutorial","https://docs.python.org/3/tutorial/"),L("python.org","https://www.python.org")]],
+["java","Java","I","Android legacy, enterprise back-ends. Path: syntax → OOP → collections → Spring. Projects: bank account simulator, library manager.",[L("dev.java/learn","https://dev.java/learn/")]],
+["c","C and C++","I","Systems, embedded, game engines, speed. Path: pointers & memory → structs → STL (C++). Projects: text-based game, mini shell.",[L("cppreference (C)","https://en.cppreference.com/w/c"),L("cppreference (C++)","https://en.cppreference.com/w/cpp"),L("isocpp.org","https://isocpp.org")]],
+["cs","C#","I","Windows apps, back-ends and Unity games. Path: syntax → OOP → LINQ → .NET. Projects: console inventory app, Unity prototype.",[L("Microsoft Learn C#","https://learn.microsoft.com/en-us/dotnet/csharp/")]],
+["php","PHP","B","Server-side web (WordPress, Laravel). Path: syntax → forms → MySQL → sessions. Projects: contact form, mini blog.",[L("php.net manual","https://www.php.net/manual/en/")]],
+["sql","SQL","B","Query and design databases. Path: SELECT → JOIN → GROUP BY → design/normalisation. Projects: student database, shop reports.",[L("SQLBolt","https://sqlbolt.com"),L("PostgreSQL docs","https://www.postgresql.org/docs/")]],
+["react","React","I","Component-based user interfaces. Needs solid JavaScript first. Projects: notes app, movie search.",[L("react.dev","https://react.dev/learn")]],
+["node","Node.js","I","JavaScript on the server: APIs, tools. Path: modules → Express → databases → auth. Projects: REST API for a to-do list.",[L("Node.js learn","https://nodejs.org/en/learn")]],
+["git","Git & GitHub","B","Version control and collaboration. Learn: init, commit, branch, merge, pull request. Project: publish your own site on GitHub Pages.",[L("Git docs","https://git-scm.com/doc"),L("GitHub docs","https://docs.github.com")]],
+["and","Android apps","I","Mobile apps with Kotlin. Path: Kotlin basics → Jetpack Compose → data storage. Project: habit tracker.",[L("Android courses","https://developer.android.com/courses")]],
+["game","Game development","I","Unity (C#), Unreal Engine (C++/Blueprints), Roblox Studio (Luau, easiest start). Projects: 2D platformer, obstacle course.",[L("Unity Learn","https://learn.unity.com"),L("Unreal learning","https://dev.epicgames.com/community/unreal-engine/learning"),L("Roblox docs","https://create.roblox.com/docs")]]]],
+["cyber","🛡️","Cybersecurity","Defensive overview. Beginner → Intermediate → Advanced.",[
+["cy1","What is cybersecurity?","B","Protecting systems, networks and data from attacks, based on the CIA triad: Confidentiality, Integrity, Availability.",[L("NIST framework","https://www.nist.gov/cyberframework"),L("CISA","https://www.cisa.gov")]],
+["cy2","Network & application security","B","Network: firewalls, segmentation, VPNs, monitoring. Application: input validation, authentication, secure coding, updates.",[L("OWASP","https://owasp.org")]],
+["cy3","Cloud & information security","I","Cloud: shared responsibility, least privilege, MFA, encrypted storage. Information security: policies, classification, access control, backups.",[L("AWS security","https://aws.amazon.com/security/")]],
+["cy4","Cryptography","I","Hashing (integrity), symmetric (AES) and asymmetric (RSA) encryption, TLS certificates. Never invent your own algorithm.",[L("Khan Academy","https://www.khanacademy.org/computing/computer-science/cryptography")]],
+["cy5","Linux security","I","Users & permissions, sudo, firewall, SSH keys, updates, log files in /var/log.",[L("Ubuntu security","https://ubuntu.com/security")]],
+["cy6","SOC & incident response","A","A SOC monitors alerts, triages incidents, investigates logs and responds. Cycle: prepare → detect → contain → recover → learn.",[L("NIST IR guide","https://csrc.nist.gov/pubs/sp/800/61/r2/final")]],
+["cy7","Digital forensics & defensive malware analysis","A","Preserve evidence, analyse logs and disk images, study suspicious files in isolated labs to build detections.",[L("SANS reading room","https://www.sans.org/white-papers/")]]]],
+["eth","🕵️","Ethical hacking","Legal, authorised, defensive learning only.",[
+["e0","Rules first","B","White hat: authorised and legal. Black hat: criminal. Grey hat: unauthorised even if well-meant, still illegal. Never test any system without the owner’s written permission.",[]],
+["e1","Foundations","B","Order: networking (TCP/IP, DNS, HTTP) → Linux → operating systems → how vulnerabilities arise.",[L("Cisco Networking Academy","https://www.netacad.com")]],
+["e2","OWASP Top 10","I","The most common web risks: broken access control, injection, cryptographic failures, misconfiguration… Learn how to prevent each.",[L("OWASP Top 10","https://owasp.org/www-project-top-ten/")]],
+["e3","Legal practice labs","I","Practise only on platforms built for it.",[L("TryHackMe","https://tryhackme.com"),L("HTB Academy","https://academy.hackthebox.com"),L("OverTheWire","https://overthewire.org"),L("PortSwigger Academy","https://portswigger.net/web-security"),L("picoCTF","https://picoctf.org"),L("CyberTalents","https://cybertalents.com")]],
+["e4","Detection, logs & reports","I","Read system and web-server logs, spot suspicious patterns, write clear reports: summary, impact, steps to reproduce, fix.",[L("MITRE ATT&CK","https://attack.mitre.org")]],
+["e5","Bug bounty principles","A","Only test in-scope targets of a published programme, follow the rules, report privately, never access others’ data.",[L("HackerOne","https://www.hackerone.com"),L("Bugcrowd","https://www.bugcrowd.com")]]]],
+["protect","🔒","Protect yourself","Practical steps. Do them today.",[
+["p1","Google account","B","Security Checkup → turn on 2-Step Verification (prefer passkey/authenticator) → review devices → update recovery phone/email.",[L("Google support","https://support.google.com/accounts")]],
+["p2","Facebook, Instagram & WhatsApp","B","Enable 2FA in each app’s security settings; WhatsApp: turn on Two-step verification, never share the 6-digit code.",[L("WhatsApp help","https://faq.whatsapp.com")]],
+["p3","Phishing & fake links","B","Check sender and domain, don’t trust urgency, never type passwords after clicking a link, open the official site yourself.",[L("StaySafeOnline","https://staysafeonline.org")]],
+["p4","Passwords & managers","B","Long unique passphrases; a password manager (e.g. Bitwarden); check leaks.",[L("Have I Been Pwned","https://haveibeenpwned.com"),L("Bitwarden","https://bitwarden.com")]],
+["p5","Phone, PC & Wi-Fi","B","Update everything; install apps from official stores only; review permissions; WPA2/WPA3 with a strong router password; change default admin login.",[L("EFF guides","https://ssd.eff.org")]],
+["p6","VPN & backups","I","VPN helps on public Wi-Fi and hides traffic from the network, not a magic shield. Backups: 3-2-1 rule.",[]],
+["p7","If you were hacked","B","Change password from a clean device → sign out all sessions → enable 2FA → check recovery info → warn contacts → report to the platform.",[L("DGSSI (Morocco)","https://www.dgssi.gov.ma")]]]],
+["yt","▶️","Free YouTube channels","Official channel links; ‘search’ means the exact channel link was not verified, so a YouTube search opens.",[
+["y1","Elzero Web School (AR)","B","Arabic web & programming courses. Programming / Web.",[L("Channel","https://www.youtube.com/@ElzeroWebSchool")]],
+["y2","zSecurity","B","Ethical hacking and security. Cybersecurity.",[L("Channel","https://www.youtube.com/@zSecurity")]],
+["y3","TheNewBaghdad, Codezilla, Hassouna Academy, Nology, Mohamed Alaa (AR)","B","Arabic programming channels.",[L("Search","https://www.youtube.com/results?search_query=TheNewBaghdad"),L("Search","https://www.youtube.com/results?search_query=Codezilla"),L("Search","https://www.youtube.com/results?search_query=Hassouna+Academy"),L("Search","https://www.youtube.com/results?search_query=Nology"),L("Search","https://www.youtube.com/results?search_query=Mohamed+Alaa")]],
+["y4","CyberTalents","B","Arabic cybersecurity and CTF community. Cybersecurity.",[L("Search","https://www.youtube.com/results?search_query=CyberTalents")]],
+["y5","freeCodeCamp","B","Full free courses. Programming / Web / AI.",[L("Channel","https://www.youtube.com/@freecodecamp")]],
+["y6","NetworkChuck","B","Networking, Linux, security. Networking / Linux.",[L("Channel","https://www.youtube.com/@NetworkChuck")]],
+["y7","Professor Messer","I","CompTIA exam prep. Networking / Cybersecurity.",[L("Channel","https://www.youtube.com/@professormesser")]],
+["y8","David Bombal","I","Networking and ethical hacking interviews. Networking / Ethical hacking.",[L("Channel","https://www.youtube.com/@davidbombal")]],
+["y9","John Hammond","A","Security research and CTFs. Ethical hacking.",[L("Channel","https://www.youtube.com/@_JohnHammond")]],
+["y10","LiveOverflow","A","Deep security explanations. Cybersecurity.",[L("Channel","https://www.youtube.com/@LiveOverflow")]],
+["y11","Computerphile","I","Computer science concepts. AI & CS.",[L("Channel","https://www.youtube.com/@Computerphile")]],
+["y12","Fireship, Traversy Media, Programming with Mosh","I","Web development & programming.",[L("Fireship","https://www.youtube.com/@Fireship"),L("Traversy","https://www.youtube.com/@TraversyMedia"),L("Mosh","https://www.youtube.com/@programmingwithmosh")]],
+["y13","The Cyber Mentor","I","Ethical hacking and pentesting. Ethical hacking.",[L("Channel","https://www.youtube.com/@TheCyberMentor")]]]],
+["maroc","🇲🇦","Technology in Morocco","Admission requirements and programmes change every year: always check the official site.",[
+["m1","OFPPT","B","Public vocational training with IT/development/networks tracks (diploma-level).",[L("ofppt.ma","https://www.ofppt.ma")]],
+["m2","Engineering schools","A","INPT, ENSIAS, EMI: competitive entry, computer science and telecom engineering.",[L("INPT","https://www.inpt.ac.ma"),L("ENSIAS","https://ensias.um5.ac.ma"),L("EMI","https://www.emi.ac.ma")]],
+["m3","1337 coding school","B","Free, tuition-free peer-learning coding programme, selection via online tests and a bootcamp.",[L("1337.ma","https://1337.ma")]],
+["m4","Universities","I","Computer-science faculties exist at many public universities.",[L("Mohammed V","https://www.um5.ac.ma"),L("Cadi Ayyad","https://www.uca.ma"),L("Hassan II","https://www.uh2c.ma")]],
+["m5","Jobs & internships","I","Search IT offers and public-service portals.",[L("Rekrute","https://www.rekrute.com"),L("Emploi.ma","https://www.emploi.ma"),L("ANAPEC","https://www.anapec.org")]],
+["m6","Companies","I","Examples: Maroc Telecom, inwi, HPS, S2M.",[L("Maroc Telecom","https://www.iam.ma"),L("inwi","https://www.inwi.ma"),L("HPS","https://www.hps-worldwide.com"),L("S2M","https://www.s2m.ma")]],
+["m7","Hackathons, CTFs & communities","I","Dates change yearly: follow these listings.",[L("Devpost","https://devpost.com"),L("CTFtime","https://ctftime.org"),L("GDG communities","https://gdg.community.dev")]],
+["m8","Cybersecurity authority","I","National agency for information-systems security.",[L("DGSSI","https://www.dgssi.gov.ma")]]]],
+["world","🌍","Global technology","Universities, certificates, platforms.",[
+["w1","Universities","A","Well-known CS schools: MIT, Stanford, Carnegie Mellon, ETH Zurich. Many publish free course materials.",[L("MIT OCW","https://ocw.mit.edu"),L("Stanford Online","https://online.stanford.edu"),L("CMU","https://www.cmu.edu"),L("ETH Zurich","https://ethz.ch")]],
+["w2","IT & networking certificates","I","CompTIA A+/Network+/Security+, Cisco CCNA.",[L("CompTIA","https://www.comptia.org"),L("Cisco Learning","https://learningnetwork.cisco.com")]],
+["w3","Cybersecurity & cloud certificates","A","ISC2 CC/CISSP; AWS, Microsoft and Google Cloud certifications.",[L("ISC2","https://www.isc2.org"),L("AWS","https://aws.amazon.com/certification/"),L("Microsoft","https://learn.microsoft.com/en-us/credentials/"),L("Google Cloud","https://cloud.google.com/learn/certification")]],
+["w4","Free learning platforms","B","Harvard CS50, The Odin Project, Khan Academy, edX.",[L("CS50","https://cs50.harvard.edu/x/"),L("Odin Project","https://www.theodinproject.com"),L("Khan Academy","https://www.khanacademy.org/computing"),L("edX","https://www.edx.org")]],
+["w5","Competitions, programmes & remote work","I","Codeforces, Kaggle, Google Summer of Code; remote job boards.",[L("Codeforces","https://codeforces.com"),L("Kaggle","https://www.kaggle.com"),L("GSoC","https://summerofcode.withgoogle.com"),L("We Work Remotely","https://weworkremotely.com")]]]],
+["paths","🧭","Career paths","Skills → first steps → projects → certificates. Roadmaps: roadmap.sh.",[
+["c1","Frontend developer","B","HTML/CSS/JS → React. Projects: portfolio, dashboard. Certs: Meta/freeCodeCamp certificates.",[L("roadmap","https://roadmap.sh/frontend")]],
+["c2","Backend developer","I","A language (Node/Python/Java) → SQL → APIs → auth. Projects: REST API.",[L("roadmap","https://roadmap.sh/backend")]],
+["c3","Full-stack developer","I","Frontend + backend + Git + deployment. Project: full app with login.",[L("roadmap","https://roadmap.sh/full-stack")]],
+["c4","Python developer","B","Python → OOP → Flask/Django → testing. Projects: automation scripts, web app.",[L("roadmap","https://roadmap.sh/python")]],
+["c5","Game developer","I","C#/Unity or Roblox → math basics → game loop. Projects: 2D game.",[L("Unity Learn","https://learn.unity.com")]],
+["c6","Network engineer","I","TCP/IP, routing, switching. Certs: CompTIA Network+, CCNA.",[L("Cisco","https://learningnetwork.cisco.com")]],
+["c7","Cybersecurity / SOC analyst","I","Networking → Linux → logs & SIEM basics. Certs: CompTIA Security+, ISC2 CC.",[L("roadmap","https://roadmap.sh/cyber-security")]],
+["c8","Ethical hacker / penetration tester","A","Web & network security fundamentals → labs → reporting. Practice only on authorised labs.",[L("PortSwigger","https://portswigger.net/web-security")]],
+["c9","Cloud engineer","A","Linux, networking → AWS/Azure/GCP basics → Docker. Certs: AWS Cloud Practitioner, Azure Fundamentals.",[L("roadmap","https://roadmap.sh/devops")]],
+["c10","AI engineer","A","Python → math basics → ML → deep learning. Projects: classifier, small chatbot.",[L("roadmap","https://roadmap.sh/ai-data-scientist")]]]],
+["tools","🧰","Developer tools","Use legally: only on your own systems or authorised labs.",[
+["t1","VS Code · GitHub · Replit · CodePen","B","Code editor, version hosting, online IDE, front-end playground.",[L("VS Code","https://code.visualstudio.com"),L("GitHub","https://github.com"),L("Replit","https://replit.com"),L("CodePen","https://codepen.io")]],
+["t2","Figma · Postman · Docker","I","UI design, API testing, containers.",[L("Figma","https://www.figma.com"),L("Postman","https://www.postman.com"),L("Docker","https://www.docker.com")]],
+["t3","Linux · VirtualBox","B","Practise safely inside a virtual machine.",[L("Ubuntu","https://ubuntu.com"),L("VirtualBox","https://www.virtualbox.org")]],
+["t4","Wireshark · Nmap","I","Packet analysis; network discovery of YOUR OWN network or lab.",[L("Wireshark","https://www.wireshark.org"),L("Nmap","https://nmap.org")]],
+["t5","Burp Suite Community · OWASP ZAP","I","Web-app testing proxies, for authorised labs only.",[L("Burp","https://portswigger.net/burp/communitydownload"),L("ZAP","https://www.zaproxy.org")]]]],
+["news","📰","News & updates","A published page cannot fetch live feeds, so no news is faked: these sources open directly.",[
+["n1","Cybersecurity & breaches","B","Awareness of incidents and fixes.",[L("The Hacker News","https://thehackernews.com"),L("BleepingComputer","https://www.bleepingcomputer.com"),L("Krebs on Security","https://krebsonsecurity.com"),L("CISA alerts","https://www.cisa.gov/news-events")]],
+["n2","Tech, AI & programming","B","General technology news.",[L("Ars Technica","https://arstechnica.com"),L("The Verge","https://www.theverge.com/tech"),L("Hacker News","https://news.ycombinator.com")]]]]
+];
+var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var FAV=LS.get("tp_fav"),DONE=LS.get("tp_done"),LAST=LS.get("tp_last"),LVN={B:"Beginner",I:"Intermediate",A:"Advanced"},filt="all";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function build(){var h="";S.forEach(function(s){h+='<section id="'+s[0]+'"><h2>'+s[1]+" "+s[2]+'</h2><p class="sub">'+s[3]+' <span class="upd">· Updated '+UPD+"</span></p>"+(s[0]=="eth"?'<div class="warn">⚠️ Educational and defensive only. Never test, scan or access any system without the owner’s explicit written permission. This site gives no instructions for stealing accounts or data, bypassing protection or running real attacks.</div>':"")+'<div class="grid">';
+s[4].forEach(function(it){h+='<div class="card it" data-id="'+it[0]+'" data-lv="'+it[2]+'"><h3>'+esc(it[1])+'<span class="lv">'+LVN[it[2]]+"</span></h3><p>"+esc(it[3])+'</p><div>'+it[4].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer" onclick="last(\''+it[0]+"')\">"+esc(l[0])+" ↗</a>"}).join("")+'</div><div class="acts"><button onclick="fav(\''+it[0]+'\',this)">'+(FAV[it[0]]?"★":"☆")+' Save</button><button onclick="done(\''+it[0]+'\',this)">'+(DONE[it[0]]?"✅":"⬜")+" Done</button></div></div>"});
+h+="</div></section>"});
+h+='<section id="mylib"><h2>⭐ My library</h2><p class="sub">Favorites, progress and continue learning (saved in this browser).</p><div class="card" id="lib"></div></section><section id="about"><h2>ℹ️ About · Privacy · Contact</h2><div class="grid"><div class="card"><h3>About TECHPLAY</h3><p>A free learning hub for IT, programming and cybersecurity, with links to official resources. Links and admission rules can change; verify on the official site.</p></div><div class="card"><h3>Privacy</h3><p>No account, no tracking, no data sent anywhere. Favorites and progress stay in your browser (localStorage) and can be erased by clearing site data.</p></div><div class="card"><h3>Contact</h3><p>Corrections and suggestions: contact the site owner through the page where you found this link.</p></div></div></section>';
+$("newSecs").innerHTML=h;lib()}
+function fav(i,b){FAV[i]?delete FAV[i]:FAV[i]=1;LS.set("tp_fav",FAV);b.innerHTML=(FAV[i]?"★":"☆")+" Save";lib()}
+function done(i,b){DONE[i]?delete DONE[i]:DONE[i]=1;LS.set("tp_done",DONE);b.innerHTML=(DONE[i]?"✅":"⬜")+" Done";lib()}
+function last(i){LAST={id:i};LS.set("tp_last",LAST);lib()}
+function name(i){var n=i;S.forEach(function(s){s[4].forEach(function(it){if(it[0]==i)n=it[1]})});return esc(n)}
+function lib(){var all=0;S.forEach(function(s){all+=s[4].length});var d=Object.keys(DONE).length,f=Object.keys(FAV);
+$("lib").innerHTML="<p><b>Progress:</b> "+d+" / "+all+" done ("+Math.round(d*100/all)+"%)</p><div style='height:8px;background:var(--bd);border-radius:6px'><div style='height:8px;border-radius:6px;background:var(--a);width:"+Math.round(d*100/all)+"%'></div></div><p><b>Continue learning:</b> "+(LAST.id?name(LAST.id):"open any resource and it appears here")+"</p><p><b>Favorites:</b> "+(f.length?f.map(name).join(" · "):"none yet")+"</p>"}
+function filter(){var q=$("q").value.toLowerCase();document.querySelectorAll(".it").forEach(function(c){var id=c.getAttribute("data-id"),ok=c.textContent.toLowerCase().indexOf(q)>-1;
+if(filt=="fav")ok=ok&&FAV[id];else if(filt!="all")ok=ok&&c.getAttribute("data-lv")==filt;c.classList.toggle("hide",!ok)})}
+function setF(f,b){filt=f;document.querySelectorAll(".chips button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");filter()}
+var I18={en:{h:"TECHPLAY · Learn it. Play it.",q:"Search every section…",n:["Learn","Cyber","Hacking","Protect","YouTube","Morocco","World","Careers","Tools","News"]},fr:{h:"TECHPLAY · Apprends. Joue.",q:"Rechercher dans toutes les sections…",n:["Apprendre","Cyber","Hacking","Protection","YouTube","Maroc","Monde","Métiers","Outils","Actus"]},ar:{h:"TECHPLAY · تعلّم والعب",q:"ابحث في جميع الأقسام…",n:["البرمجة","الأمن","الاختراق الأخلاقي","الحماية","يوتيوب","المغرب","العالم","المسارات","الأدوات","الأخبار"]}};
+var NV=["learn","cyber","eth","protect","yt","maroc","world","paths","tools","news"];
+function setLang(l){var d=I18[l];document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";document.querySelector(".hero h1").textContent=d.h;$("q").placeholder=d.q;document.querySelectorAll("nav a.x").forEach(function(a,i){a.textContent=d.n[i]});LS.set("tp_lang",{l:l})}
+(function(){var n=document.querySelector("nav"),h="";NV.forEach(function(v){h+='<a class="x" href="#'+v+'"></a>'});h+='<a href="#mylib">⭐</a><select id="lg" onchange="setLang(this.value)"><option value="en">EN</option><option value="fr">FR</option><option value="ar">عربي</option></select>';n.insertAdjacentHTML("beforeend",h);
+var hero=document.querySelector(".hero");hero.insertAdjacentHTML("beforeend",'<div><input id="q" type="search" oninput="filter()"></div><div class="chips"><button class="on" onclick="setF(\'all\',this)">All</button><button onclick="setF(\'B\',this)">Beginner</button><button onclick="setF(\'I\',this)">Intermediate</button><button onclick="setF(\'A\',this)">Advanced</button><button onclick="setF(\'fav\',this)">★ Favorites</button></div>');
+build();var sl=LS.get("tp_lang").l||"en";$("lg").value=sl;setLang(sl);
+var t=document.createElement("button");t.id="top";t.textContent="↑";t.setAttribute("aria-label","Back to top");t.onclick=function(){window.scrollTo({top:0})};document.body.appendChild(t)})();
+/* ===== TECHPLAY 2.0 (client-side) ===== */
+var LAB=LS.get("tp_lab"),DAYS=LS.get("tp_days");
+function today(){return new Date().toISOString().slice(0,10)}
+(function(){var t=today();if(!DAYS[t]){DAYS[t]=1;LS.set("tp_days",DAYS)}})();
+function streak(){var n=0,d=new Date();while(DAYS[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+function xp(){return Object.keys(DONE).length*10+Object.keys(LAB).length*20}
+function prof(){var x=xp(),lv=Math.floor(x/100)+1,nd=Object.keys(DONE).length,nl=Object.keys(LAB).length,st=streak();
+var A=[["🌱 First step","Complete 1 resource",nd>=1],["📘 Learner","Complete 5 resources",nd>=5],["🛡️ Defender","Solve 3 Cyber Lab challenges",nl>=3],["🔥 3-day streak","Visit 3 days in a row",st>=3],["🏁 Lab master","Solve every Cyber Lab challenge",nl>=CH.length]];
+var e=$("prof");if(e)e.innerHTML="<p><b>Level "+lv+"</b> · "+x+" XP · next level at "+lv*100+" XP</p><div style='height:8px;background:var(--bd);border-radius:6px'><div style='height:8px;border-radius:6px;background:var(--b);width:"+(x%100)+"%'></div></div><p>🔥 Streak: "+st+" day(s) · ✅ Resources: "+nd+" · 🧪 Challenges: "+nl+"/"+CH.length+"</p><p>"+A.map(function(a){return "<span title='"+a[1]+"' style='margin-right:10px;opacity:"+(a[2]?1:.35)+"'>"+a[0]+"</span>"}).join("")+"</p><p class='upd'>XP, streaks and badges are stored only in this browser. No leaderboard: there is no server.</p>"}
+var od=done;done=function(i,b){od(i,b);prof()};
+/* Daily */
+var DY={tip:["A CPU executes billions of simple instructions per second.","HTTPS encrypts traffic between your browser and a site.","Git keeps the full history of your project.","SSD storage has no moving parts, unlike HDD."],term:["API: a defined way for programs to talk to each other.","Bug: an error in a program.","Cache: fast storage for reused data.","Firewall: filters network traffic by rules."],sec:["Turn on 2-step verification on your email first.","Never reuse a password across sites.","Check the real domain before entering a password.","Update your phone and apps regularly."],q:["What is the difference between = and == ?","What does a loop do?","What is the difference between a list and a dictionary?","Why do we use functions?"],tool:["VS Code: free code editor (code.visualstudio.com)","Wireshark: packet analyser for your own lab network (wireshark.org)","Postman: test APIs (postman.com)","Docker: package apps in containers (docker.com)"],fig:["Ada Lovelace: wrote what is regarded as the first published algorithm for a machine.","Alan Turing: founder of theoretical computer science.","Grace Hopper: pioneer of compilers and COBOL.","Tim Berners-Lee: invented the World Wide Web."],ch:["freeCodeCamp: free full-length courses","NetworkChuck: networking and Linux","LiveOverflow: security explained deeply","Fireship: fast web-dev explainers"]};
+var DL={tip:"💡 Tech fact",term:"📖 Term",sec:"🔐 Security tip",q:"❓ Coding question",tool:"🧰 Tool",fig:"🧑‍💻 Tech figure",ch:"▶️ Channel"};
+function daily(){var d=Math.floor(Date.now()/864e5);return Object.keys(DY).map(function(k){return '<div class="card"><h3>'+DL[k]+"</h3><p style='color:var(--text)'>"+esc(DY[k][d%DY[k].length])+"</p></div>"}).join("")}
+/* Cyber Lab */
+var CH=[
+{id:"ph1",t:"Phishing 1",q:"“Your bank account is locked! Verify within 1h at http://secure-bank-login.example-verify.com”. Is it phishing?",o:["Phishing","Legitimate"],a:0,e:"Urgency + a link to an unrelated domain."},
+{id:"ph2",t:"Phishing 2",q:"A message from your school, sent via its official app, announces next week’s timetable. No link, no request for a password. Phishing?",o:["Phishing","Legitimate"],a:1,e:"No urgency, no credentials requested."},
+{id:"pw",t:"Passwords",q:"Which is strongest?",o:["P@ssw0rd","Ahmed2005","river-lamp-orbit-maple-47"],a:2,e:"Length and randomness beat predictable substitutions."},
+{id:"log",t:"Log analysis (fake log)",q:"203.0.113.9 FAILED login admin ×40 in 1 min; 198.51.100.4 OK login sara. What happened?",o:["Brute-force attempt from 203.0.113.9","Normal activity","Server update"],a:0,e:"Many failures in a short time = brute force. Defence: lockout, MFA, rate limiting."},
+{id:"code",t:"Insecure code",q:"query = \"SELECT * FROM users WHERE name='\"+name+\"'\"  What is the flaw?",o:["SQL injection risk","Syntax error","Memory leak"],a:0,e:"Use parameterised queries."},
+{id:"net",t:"Network basics",q:"Which port is used by HTTPS by default?",o:["80","443","22"],a:1,e:"80=HTTP, 443=HTTPS, 22=SSH."},
+{id:"lnx",t:"Linux simulation",q:"Which command shows hidden files in a folder?",o:["ls","ls -a","cd .."],a:1,e:"-a shows entries starting with a dot."},
+{id:"cry",t:"Caesar cipher",q:"Decode “KHOOR” (shift of 3).",inp:"hello",e:"Each letter moves 3 back: K→H. Caesar is educational, not secure."}];
+function lab(){return CH.map(function(c,i){var h='<div class="card"><h3>'+c.t+(LAB[c.id]?" ✅":"")+"</h3><p style='color:var(--text)'>"+esc(c.q)+"</p>";
+if(c.o)h+=c.o.map(function(o,j){return '<button class="opt" onclick="ans('+i+","+j+',this)">'+esc(o)+"</button>"}).join("");else h+='<input id="ci" placeholder="answer"><button class="s" onclick="ansT('+i+')">Check</button>';return h+'<p class="st" id="lr'+i+'"></p></div>'}).join("")}
+function win(i,ok){var c=CH[i];$("lr"+i).textContent=(ok?"✔ Correct. ":"✘ Not quite. ")+c.e;if(ok&&!LAB[c.id]){LAB[c.id]=1;LS.set("tp_lab",LAB);prof()}}
+function ans(i,j,b){var ok=CH[i].a==j;b.className="opt "+(ok?"ok":"no");win(i,ok)}
+function ansT(i){win(i,$("ci").value.trim().toLowerCase()==CH[i].inp)}
+/* Playground */
+var EX={"Hello":["<h1 id=t>Hello TECHPLAY</h1><button id=b>Click me</button>","h1{color:#5b8cff;font-family:sans-serif}","document.getElementById('b').onclick=function(){document.getElementById('t').textContent='You clicked!'}"],"Box":["<div class=box></div>",".box{width:100px;height:100px;background:#a855f7;border-radius:20px;animation:s 1s infinite alternate}@keyframes s{to{transform:rotate(90deg)}}",""]};
+function ex(k){$("eh").value=EX[k][0];$("ec").value=EX[k][1];$("ej").value=EX[k][2];run()}
+function run(){$("pv").srcdoc="<style>"+$("ec").value+"</style>"+$("eh").value+"<script>"+$("ej").value.replace(/<\/script/gi,"<\\/script")+"<\/script>"}
+function cp(){var t="<!DOCTYPE html><html><head><style>"+$("ec").value+"</style></head><body>"+$("eh").value+"<script>"+$("ej").value+"<\/script></body></html>";try{navigator.clipboard.writeText(t)}catch(e){}}
+/* Tools */
+function jf(){try{$("jo").value=JSON.stringify(JSON.parse($("ji").value),null,2)}catch(e){$("jo").value="Invalid JSON: "+e.message}}
+function b64(d){try{$("b64o").value=d?decodeURIComponent(escape(atob($("bi").value))):btoa(unescape(encodeURIComponent($("bi").value)))}catch(e){$("b64o").value="Invalid input"}}
+function urlc(d){try{$("uo").value=d?decodeURIComponent($("ui").value):encodeURIComponent($("ui").value)}catch(e){$("uo").value="Invalid input"}}
+function subn(){var m=$("si").value.trim().match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)\/(\d+)$/),o=$("so");if(!m){o.textContent="Format: 192.168.1.10/24";return}var p=+m[5],a=m.slice(1,5).map(Number);if(p>32||a.some(function(x){return x>255})){o.textContent="Invalid address";return}
+var ip=((a[0]<<24)|(a[1]<<16)|(a[2]<<8)|a[3])>>>0,mk=p?(0xFFFFFFFF<<(32-p))>>>0:0,n=(ip&mk)>>>0,b=(n|(~mk>>>0))>>>0;function s(x){return[x>>>24,x>>16&255,x>>8&255,x&255].join(".")}
+o.textContent="Network "+s(n)+"\nBroadcast "+s(b)+"\nMask "+s(mk)+"\nHosts "+(p>=31?0:Math.pow(2,32-p)-2)}
+function hid(){var v=$("hi").value.trim(),l=v.length,r=/^[0-9a-f]+$/i.test(v)?({32:"32 hex chars: MD5 (or NTLM) — weak, not for passwords",40:"40 hex chars: SHA-1 — deprecated",64:"64 hex chars: SHA-256",128:"128 hex chars: SHA-512"}[l]||"Unknown length"):"Not a plain hex hash (bcrypt hashes start with $2)";$("ho").textContent=r}
+function pal(){var h=Math.floor(Math.random()*360),o="";for(var i=0;i<5;i++){var c="hsl("+(h+i*30)%360+",70%,"+(40+i*6)+"%)";o+='<div style="flex:1;height:60px;background:'+c+'" title="'+c+'"></div>'}$("po").innerHTML=o}
+function tdf(){var a=$("da").value.split("\n"),b=$("db").value.split("\n"),o=[];for(var i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])o.push("Line "+(i+1)+": “"+(a[i]||"")+"” → “"+(b[i]||"")+"”");$("dout").textContent=o.length?o.join("\n"):"Identical"}
+function ta(id,ph,r){return '<textarea id="'+id+'" placeholder="'+ph+'" rows="'+(r||3)+'" style="width:100%;font:13px monospace;background:var(--bg);color:var(--text);border:1px solid var(--bd);border-radius:8px"></textarea>'}
+var HT='<div class="grid">'+
+'<div class="card"><h3>JSON formatter</h3>'+ta("ji","{\"a\":1}")+'<button class="s" onclick="jf()">Format</button>'+ta("jo","",4)+'</div>'+
+'<div class="card"><h3>Base64</h3>'+ta("bi","Text")+'<button class="s" onclick="b64(0)">Encode</button><button class="s" onclick="b64(1)">Decode</button>'+ta("b64o","",2)+'</div>'+
+'<div class="card"><h3>URL encode/decode</h3>'+ta("ui","hello world & más")+'<button class="s" onclick="urlc(0)">Encode</button><button class="s" onclick="urlc(1)">Decode</button>'+ta("uo","",2)+'</div>'+
+'<div class="card"><h3>Subnet calculator (IPv4)</h3><input id="si" placeholder="192.168.1.10/24"><button class="s" onclick="subn()">Calculate</button><pre id="so" style="color:var(--text)"></pre></div>'+
+'<div class="card"><h3>Hash identifier (educational)</h3><input id="hi" placeholder="Paste a hash" style="width:100%"><button class="s" onclick="hid()">Identify</button><p id="ho" style="color:var(--text)"></p></div>'+
+'<div class="card"><h3>Color palette</h3><button class="s" onclick="pal()">Generate</button><div id="po" style="display:flex;margin-top:8px"></div></div>'+
+'<div class="card"><h3>Text diff</h3>'+ta("da","Text A",2)+ta("db","Text B",2)+'<button class="s" onclick="tdf()">Compare</button><pre id="dout" style="color:var(--text);white-space:pre-wrap"></pre></div></div>';
+var NEW='<section id="daily"><h2>🔥 Daily</h2><p class="sub">Picks rotate by date from a built-in list. It is not a live news feed.</p><div class="grid">'+daily()+'</div></section>'+
+'<section id="lab"><h2>🧪 Cyber Lab</h2><p class="sub">Local simulations only. Nothing here touches a real site, device or password.</p><div class="grid">'+lab()+'</div></section>'+
+'<section id="play"><h2>💻 Code Playground</h2><p class="sub">Runs in a sandboxed frame in your browser. Python, syntax colouring and saved projects are not included.</p><div class="grid">'+
+'<div class="card">'+ta("eh","HTML",4)+ta("ec","CSS",3)+ta("ej","JavaScript",3)+'<div><button class="s" onclick="run()">▶ Run</button><button class="s" onclick="cp()">Copy</button><button class="s" onclick="ex(\'Hello\')">Reset</button><button class="s" onclick="ex(\'Hello\')">Example: Hello</button><button class="s" onclick="ex(\'Box\')">Example: Box</button></div></div>'+
+'<div class="card"><iframe id="pv" sandbox="allow-scripts" title="Live preview" style="width:100%;height:300px;border:0;background:#fff;border-radius:8px"></iframe></div></div></section>'+
+'<section id="utils"><h2>🔧 Tools collection</h2><p class="sub">All run locally in your browser. Nothing is uploaded.</p>'+HT+'</section>'+
+'<section id="profile"><h2>🏆 My learning profile</h2><div class="card" id="prof"></div></section>';
+$("mylib").insertAdjacentHTML("beforebegin",NEW);ex("Hello");prof();
+document.querySelector("nav").insertAdjacentHTML("beforeend",'<button class="s" id="th" onclick="theme()" aria-label="Toggle theme">🌓</button>');
+document.querySelector("nav a[href=\"#mylib\"]").insertAdjacentHTML("afterend",'<a href="#daily">🔥</a><a href="#lab">🧪</a><a href="#play">💻</a><a href="#utils">🔧</a><a href="#profile">🏆</a>');
+function theme(){var d=document.documentElement,l=d.getAttribute("data-theme")=="light"?"dark":"light";d.setAttribute("data-theme",l);LS.set("tp_theme",{t:l})}
+(function(){var t=LS.get("tp_theme").t;if(t)document.documentElement.setAttribute("data-theme",t);
+var o="";S.forEach(function(s){s[4].forEach(function(it){o+='<option value="'+esc(it[1]).replace(/"/g,"&quot;")+'">'});o+='<option value="'+s[2]+'">'});
+$("q").setAttribute("list","sg");$("q").insertAdjacentHTML("afterend",'<datalist id="sg">'+o+"</datalist>")})();
+/* ===== TECHPLAY i18n core (central, extensible) ===== */
+var LG=[["ar","🇲🇦","العربية"],["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["pt","🇵🇹","Português"],["tr","🇹🇷","Türkçe"],["ja","🇯🇵","日本語"],["ko","🇰🇷","한국어"],["zh","🇨🇳","中文"],["ru","🇷🇺","Русский"]];
+/* key order: 0-9 nav/sections, 10 daily, 11 lab, 12 playground, 13 toolbox, 14 profile, 15 hero, 16 search, 17 all, 18-20 levels, 21 favorites, 22 save, 23 done, 24 note */
+var TR={
+en:"Learn|Cyber|Hacking|Protect|YouTube|Morocco|World|Careers|Tools|News|Daily|Cyber Lab|Code Playground|Toolbox|My profile|TECHPLAY · Learn it. Play it.|Search every section…|All|Beginner|Intermediate|Advanced|Favorites|Save|Done|Interface text only. Lessons and descriptions stay in the original English.",
+fr:"Apprendre|Cyber|Hacking|Protection|YouTube|Maroc|Monde|Métiers|Outils|Actus|Quotidien|Cyber Lab|Éditeur de code|Boîte à outils|Mon profil|TECHPLAY · Apprends. Joue.|Rechercher dans toutes les sections…|Tout|Débutant|Intermédiaire|Avancé|Favoris|Enregistrer|Terminé|Interface traduite automatiquement (non relue par un humain) ; les cours restent en anglais d’origine.",
+ar:"البرمجة|الأمن|الاختراق الأخلاقي|الحماية|يوتيوب|المغرب|العالم|المسارات|الأدوات|الأخبار|اليوم|مختبر الأمن|محرر الأكواد|صندوق الأدوات|ملفي|TECHPLAY · تعلّم والعب|ابحث في جميع الأقسام…|الكل|مبتدئ|متوسط|متقدم|المفضلة|حفظ|تم|الواجهة مترجمة آلياً (دون مراجعة بشرية)، والدروس تبقى بالإنجليزية الأصلية.",
+es:"Aprender|Ciber|Hacking|Protección|YouTube|Marruecos|Mundo|Carreras|Herramientas|Noticias|Diario|Cyber Lab|Editor de código|Caja de herramientas|Mi perfil|TECHPLAY · Aprende. Juega.|Buscar en todas las secciones…|Todo|Principiante|Intermedio|Avanzado|Favoritos|Guardar|Hecho|Interfaz traducida automáticamente (sin revisión humana); las lecciones siguen en inglés original.",
+de:"Lernen|Cyber|Hacking|Schutz|YouTube|Marokko|Welt|Karriere|Tools|News|Täglich|Cyber-Labor|Code-Editor|Werkzeugkasten|Mein Profil|TECHPLAY · Lernen. Spielen.|Alle Bereiche durchsuchen…|Alle|Anfänger|Fortgeschritten|Experte|Favoriten|Speichern|Erledigt|Oberfläche automatisch übersetzt (nicht menschlich geprüft); Lerninhalte bleiben im englischen Original.",
+it:"Impara|Cyber|Hacking|Protezione|YouTube|Marocco|Mondo|Carriere|Strumenti|Notizie|Giornaliero|Cyber Lab|Editor di codice|Cassetta degli attrezzi|Il mio profilo|TECHPLAY · Impara. Gioca.|Cerca in tutte le sezioni…|Tutto|Principiante|Intermedio|Avanzato|Preferiti|Salva|Fatto|Interfaccia tradotta automaticamente (non revisionata da umani); le lezioni restano in inglese originale.",
+pt:"Aprender|Ciber|Hacking|Proteção|YouTube|Marrocos|Mundo|Carreiras|Ferramentas|Notícias|Diário|Cyber Lab|Editor de código|Caixa de ferramentas|Meu perfil|TECHPLAY · Aprenda. Jogue.|Pesquisar em todas as seções…|Tudo|Iniciante|Intermediário|Avançado|Favoritos|Guardar|Feito|Interface traduzida automaticamente (sem revisão humana); as lições continuam no inglês original.",
+tr:"Öğren|Siber|Hacking|Korunma|YouTube|Fas|Dünya|Kariyer|Araçlar|Haberler|Günlük|Siber Lab|Kod editörü|Araç kutusu|Profilim|TECHPLAY · Öğren. Oyna.|Tüm bölümlerde ara…|Tümü|Başlangıç|Orta|İleri|Favoriler|Kaydet|Tamam|Arayüz otomatik çevrildi (insan incelemesi yok); dersler özgün İngilizce kalır.",
+ja:"学ぶ|サイバー|ハッキング|防御|YouTube|モロッコ|世界|キャリア|ツール|ニュース|デイリー|サイバーラボ|コードエディタ|ツール集|プロフィール|TECHPLAY · 学ぶ。遊ぶ。|すべてのセクションを検索…|すべて|初級|中級|上級|お気に入り|保存|完了|画面は自動翻訳です（人による確認なし）。レッスンは英語の原文のままです。",
+ko:"배우기|사이버|해킹|보호|YouTube|모로코|세계|커리어|도구|뉴스|오늘의|사이버 랩|코드 편집기|도구 모음|내 프로필|TECHPLAY · 배우고 즐기고|모든 섹션 검색…|전체|초급|중급|고급|즐겨찾기|저장|완료|화면은 자동 번역되었으며(사람 검수 없음) 강의는 영어 원문입니다.",
+zh:"学习|网络安全|道德黑客|防护|YouTube|摩洛哥|全球|职业|工具|新闻|每日|安全实验室|代码编辑器|工具箱|我的资料|TECHPLAY · 学习，也玩乐|搜索所有板块…|全部|初级|中级|高级|收藏|保存|完成|界面为自动翻译（未经人工审校）；课程内容保持英文原文。",
+ru:"Учиться|Кибер|Хакинг|Защита|YouTube|Марокко|Мир|Карьера|Инструменты|Новости|Ежедневно|Кибер-лаб|Редактор кода|Набор инструментов|Мой профиль|TECHPLAY · Учись. Играй.|Поиск по всем разделам…|Все|Новичок|Средний|Продвинутый|Избранное|Сохранить|Готово|Интерфейс переведён автоматически (без проверки человеком); уроки остаются на английском."};
+Object.keys(TR).forEach(function(k){TR[k]=TR[k].split("|")});
+var CUR="en",SEC=["learn","cyber","eth","protect","yt","maroc","world","paths","tools","news","daily","lab","play","utils","profile"];
+function tr(k){return (TR[CUR]||TR.en)[k]}
+function acts(){document.querySelectorAll(".it").forEach(function(c){var id=c.getAttribute("data-id"),b=c.querySelectorAll(".acts button");if(b.length<2)return;b[0].textContent=(FAV[id]?"★ ":"☆ ")+tr(22);b[1].textContent=(DONE[id]?"✅ ":"⬜ ")+tr(23);c.querySelector(".lv").textContent=tr({B:18,I:19,A:20}[c.getAttribute("data-lv")])})}
+var ofv=fav,odn=done;fav=function(i,b){ofv(i,b);acts()};done=function(i,b){odn(i,b);acts()};
+setLang=function(l){if(!TR[l])l="en";CUR=l;var d=document.documentElement;d.lang=l;d.dir=l=="ar"?"rtl":"ltr";
+document.querySelector(".hero h1").textContent=tr(15);$("q").placeholder=tr(16);
+document.querySelectorAll("nav a.x").forEach(function(a,i){a.textContent=tr(i)});
+SEC.forEach(function(id,i){document.querySelectorAll('[id="'+id+'"] > h2').forEach(function(h){h.textContent=h.textContent.split(" ")[0]+" "+tr(i)})});
+var m=document.querySelector("#mylib > h2");if(m)m.textContent="⭐ "+tr(21);
+document.querySelectorAll(".chips button").forEach(function(b,i){b.textContent=(i==4?"★ ":"")+tr(i==4?21:17+i)});
+var n=$("ln");n.textContent=l=="en"?tr(24):"ℹ️ "+tr(24);
+document.querySelectorAll("nav a[href='#daily'],nav a[href='#lab'],nav a[href='#play'],nav a[href='#utils'],nav a[href='#profile']").forEach(function(a,i){a.title=tr(10+i)});
+var g=LG.filter(function(x){return x[0]==l})[0];$("lb").textContent=g[1]+" "+g[2]+" ▾";
+$("lm").querySelectorAll("button").forEach(function(b){b.querySelector("i").textContent=b.getAttribute("data-l")==l?"✓":""});
+$("lm").hidden=true;acts();LS.set("tp_lang",{l:l})};
+(function(){var o=$("lg");if(o)o.remove();
+document.querySelector(".chips").insertAdjacentHTML("afterend",'<p id="ln" class="upd" style="color:#fff;margin:10px auto 0;max-width:640px"></p>');
+document.querySelector("nav").insertAdjacentHTML("beforeend",'<div style="position:relative"><button class="s" id="lb" aria-haspopup="true" onclick="$(\'lm\').hidden=!$(\'lm\').hidden"></button><div id="lm" hidden style="position:absolute;inset-inline-end:0;top:110%;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;min-width:190px;max-height:70vh;overflow:auto;z-index:20;backdrop-filter:blur(14px)">'+LG.map(function(x){return '<button data-l="'+x[0]+'" onclick="setLang(\''+x[0]+'\')" style="display:flex;gap:8px;width:100%;text-align:start;background:none;border:0;color:var(--text);font:inherit;padding:7px 10px;cursor:pointer;border-radius:8px"><span>'+x[1]+"</span><span style='flex:1'>"+x[2]+"</span><i style='color:var(--a)'></i></button>"}).join("")+"</div></div>");
+document.addEventListener("click",function(e){if(!e.target.closest("#lb,#lm"))$("lm").hidden=true});
+var s=LS.get("tp_lang").l,nl=(navigator.language||"en").slice(0,2);setLang(s||(TR[nl]?nl:"en"))})();
+</script>
+<script>
+/* ===== Language system: full-page translations + dramatic switch effect ===== */
+(function(){
+var XT={
+en:"A full informatique course in one page, plus games to unwind.|Informatique Zone|Tap any topic to expand it.|Quiz|10 questions on everything above.|Gaming Zone|Eleven mini games: memory, reflexes, strategy, words and arcade.|Built with ❤️ · Informatique & Gaming",
+ar:"دورة معلوماتية كاملة في صفحة واحدة، مع ألعاب للاسترخاء.|منطقة المعلوماتية|اضغط على أي موضوع لتوسيعه.|اختبار|10 أسئلة عن كل ما سبق.|منطقة الألعاب|أحد عشر لعبة صغيرة: ذاكرة، ردود فعل، استراتيجية، كلمات وأركيد.|صُنع بـ ❤️ · المعلوماتية والألعاب",
+fr:"Un cours d’informatique complet sur une page, plus des jeux pour se détendre.|Espace Informatique|Touchez un sujet pour le développer.|Quiz|10 questions sur tout ce qui précède.|Espace Jeux|Onze mini-jeux : mémoire, réflexes, stratégie, mots et arcade.|Fait avec ❤️ · Informatique & Jeux",
+es:"Un curso completo de informática en una página, más juegos para relajarte.|Zona Informática|Toca cualquier tema para expandirlo.|Cuestionario|10 preguntas sobre todo lo anterior.|Zona de Juegos|Once minijuegos: memoria, reflejos, estrategia, palabras y arcade.|Hecho con ❤️ · Informática y Juegos",
+de:"Ein kompletter Informatikkurs auf einer Seite, dazu Spiele zum Entspannen.|Informatik-Bereich|Tippe auf ein Thema, um es zu öffnen.|Quiz|10 Fragen zu allem oben.|Spielbereich|Elf Minispiele: Gedächtnis, Reaktion, Strategie, Wörter und Arcade.|Mit ❤️ gemacht · Informatik & Spiele",
+it:"Un corso completo di informatica in una pagina, più giochi per rilassarti.|Area Informatica|Tocca un argomento per espanderlo.|Quiz|10 domande su tutto quanto sopra.|Area Giochi|Undici minigiochi: memoria, riflessi, strategia, parole e arcade.|Fatto con ❤️ · Informatica e Giochi",
+pt:"Um curso completo de informática numa página, mais jogos para relaxar.|Zona de Informática|Toque num tópico para expandir.|Quiz|10 perguntas sobre tudo acima.|Zona de Jogos|Onze minijogos: memória, reflexos, estratégia, palavras e arcade.|Feito com ❤️ · Informática e Jogos",
+tr:"Tek sayfada eksiksiz bir bilişim kursu ve rahatlamak için oyunlar.|Bilişim Alanı|Genişletmek için bir konuya dokun.|Quiz|Yukarıdaki her şey hakkında 10 soru.|Oyun Alanı|On bir mini oyun: hafıza, refleks, strateji, kelime ve arcade.|❤️ ile yapıldı · Bilişim ve Oyun",
+ja:"1ページで学べる情報学の完全コースと、息抜きのゲーム。|情報ゾーン|トピックをタップして展開。|クイズ|ここまでの内容から10問。|ゲームゾーン|11のミニゲーム：記憶、反射神経、戦略、言葉、アーケード。|❤️ で作成 · 情報とゲーム",
+ko:"한 페이지로 끝내는 정보학 전체 코스와 쉬어 가는 게임.|정보 존|주제를 눌러 펼쳐 보세요.|퀴즈|위 내용에 대한 10문제.|게임 존|11개 미니게임: 기억력, 반응속도, 전략, 단어, 아케이드.|❤️로 제작 · 정보학 & 게임",
+zh:"一页涵盖完整信息技术课程，外加放松的小游戏。|信息技术区|点击任意主题展开。|测验|关于以上内容的10道题。|游戏区|11个小游戏：记忆、反应、策略、文字和街机。|用 ❤️ 制作 · 信息技术与游戏",
+ru:"Полный курс информатики на одной странице и игры для отдыха.|Раздел информатики|Нажмите на тему, чтобы раскрыть.|Викторина|10 вопросов по всему выше.|Игровая зона|Одиннадцать мини-игр: память, реакция, стратегия, слова и аркада.|Сделано с ❤️ · Информатика и игры"};
+Object.keys(XT).forEach(function(k){XT[k]=XT[k].split("|")});
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,busy=0,base=setLang,G="!<>-_\\/[]{}=+*^?#%&01";
+function q(s){return document.querySelector(s)}
+function put(s,v){var e=q(s);if(e)e.textContent=v}
+function ext(l){var x=XT[l]||XT.en,b=document.querySelectorAll(".hero a.btn"),m={informatique:x[1],quiz:x[3],gaming:x[5],tools:(TR[l]||TR.en)[8]};
+put(".hero > p:first-of-type",x[0]);if(b[0])b[0].textContent="💻 "+x[1];if(b[1])b[1].textContent="🎮 "+x[5];
+put("#informatique > h2","💻 "+x[1]);put("#informatique > .sub",x[2]);put("#quiz > h2","🧠 "+x[3]);put("#quiz > .sub",x[4]);put("#gaming > h2","🎮 "+x[5]);put("#gaming > .sub",x[6]);put("footer",x[7]);
+document.querySelectorAll("nav a:not(.x)").forEach(function(a){var k=(a.getAttribute("href")||"").slice(1);if(m[k])a.textContent=m[k]})}
+function scr(el,ms){var f=Array.from(el.textContent),n=f.length,t0=Date.now();clearInterval(el._i);
+function step(){var p=(Date.now()-t0)/ms;if(p>=1){clearInterval(el._i);el.textContent=f.join("");return}var k=Math.floor(p*n);
+el.textContent=f.map(function(c,i){return i<k||/[\s·|:.,—-]/.test(c)||c.codePointAt(0)>0x1F000?c:G[Math.floor(Math.random()*G.length)]}).join("")}
+step();el._i=setInterval(step,40)}
+function fx(){document.querySelectorAll(".hero h1,.hero > p:first-of-type,section > h2").forEach(function(e){scr(e,950)});document.querySelectorAll("nav a").forEach(function(e){scr(e,700)})}
+var o=document.createElement("div");o.id="lfx";o.innerHTML="<i></i><div><span></span><b></b></div>";document.body.appendChild(o);
+setLang=function(l){if(!TR[l])l="en";
+if(busy)return;
+if(RM||l==CUR){base(l);ext(l);return}
+busy=1;$("lm").hidden=true;var g=LG.filter(function(x){return x[0]==l})[0];
+o.querySelector("span").textContent=g[1];o.querySelector("b").textContent=g[2];
+o.className="on";void o.offsetWidth;o.className="on in";
+setTimeout(function(){base(l);ext(l)},650);
+setTimeout(function(){o.className="on out";fx()},1150);
+setTimeout(function(){o.className="";busy=0},1800)};
+ext(CUR);
+})();
+</script>
+<script>
+/* ===== Gaming Zone upgrade ===== */
+(function(){
+var M=0,ac,HS={},ls=localStorage;try{HS=JSON.parse(ls.getItem('tp_hi')||'{}')}catch(e){}
+function sfx(f,d,t){if(M)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+var ob0=window.beep;window.beep=function(f,d){if(!M)ob0(f,d)};
+var NM=[['sn','🐍 Snake'],['te','🧱 Tetris'],['bo','🧨 Breakout'],['fl','🐤 Flappy'],['g48','🔢 2048'],['wm','🔨 Whack'],['tp','⌨️ WPM'],['rx','⚡ ms'],['mem','🃏 moves']];
+function hub(){var s=0;try{s=+ls.getItem('snHi')||0}catch(e){}if(s)HS.sn=s;$('hb').innerHTML=NM.map(function(n){return'<span class="hs">'+n[1]+' <b>'+(HS[n[0]]!=null?HS[n[0]]:'–')+'</b></span>'}).join('')}
+function setHi(k,v,low){var o=HS[k];if(o==null||(low?v<o:v>o)){HS[k]=v;try{ls.setItem('tp_hi',JSON.stringify(HS))}catch(e){}hub()}}
+$('gaming').querySelector('.grid').insertAdjacentHTML('beforebegin','<div class="hub"><div id="hb"></div><button class="s" id="snd" title="Sound on/off">🔊</button></div>');
+$('snd').onclick=function(){M=!M;this.textContent=M?'🔇':'🔊'};hub();setInterval(hub,2000);
+function ob(id,re,k,low){var e=$(id);if(e)new MutationObserver(function(){var m=re.exec(e.textContent);if(m)setHi(k,+m[1],low)}).observe(e,{childList:true,characterData:true,subtree:true})}
+ob('memInfo',/Won in (\d+)/,'mem',1);ob('g48s',/Score: (\d+)/,'g48');ob('wmS',/Final score: (\d+)/,'wm');ob('tpS',/(\d+) WPM/,'tp');ob('best',/Best: (\d+)/,'rx',1);
+/* shared helpers */
+function RAF(f){var l=0,id=0,r={on:false,hold:0,start:function(){if(r.on)return;r.on=true;l=0;id=requestAnimationFrame(s)},stop:function(){r.on=false;cancelAnimationFrame(id)}};function s(t){if(!r.on)return;var d=l?Math.min(2.5,(t-l)/16.67):1;l=t;f(d);if(r.on)id=requestAnimationFrame(s)}return r}
+function IO(el,r){if(window.IntersectionObserver)new IntersectionObserver(function(e){if(e[0].intersectionRatio<.3){if(r.on){r.stop();r.hold=1}}else if(r.hold){r.hold=0;r.start()}},{threshold:[0,.3]}).observe(el)}
+function ovl(x,w,h,t,s){x.fillStyle='rgba(5,8,25,.75)';x.fillRect(0,0,w,h);x.textAlign='center';x.fillStyle='#fff';x.font='bold 26px system-ui';x.fillText(t,w/2,h/2-6);x.font='13px system-ui';x.fillStyle='#9aa2c8';x.fillText(s,w/2,h/2+20)}
+/* Tic-tac-toe: two players */
+var tw=0,tl=0,td=0,tc='X';
+$('ttS').insertAdjacentHTML('afterend','<div class="st" id="ttT"></div>');
+function tt(){$('ttT').textContent='X wins '+tw+' · O wins '+tl+' · Draws '+td}tt();
+function w3(b){for(var i=0;i<8;i++){var l=W[i];if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]])return b[l[0]]}return''}
+function fin(){var w=w3(bd);if(w){over=true;if(w=='X')tw++;else tl++;sfx(880,.2);$('ttS').textContent='🎉 Player '+w+' wins!'}else if(bd.every(Boolean)){over=true;td++;$('ttS').textContent='Draw'}tt();return over}
+window.ttPlay=function(i){if(over||bd[i])return;bd[i]=tc;sfx(tc=='X'?520:380,.05);if(!fin()){tc=tc=='X'?'O':'X';$('ttS').textContent='Player '+tc+"'s turn"}ttDraw()};
+var oi=ttInit,od=ttDraw;window.ttInit=function(){tc='X';oi();$('ttS').textContent="Player X's turn"};
+window.ttDraw=function(){od();document.querySelectorAll('#tt .tile').forEach(function(t){t.style.color=t.textContent=='X'?'var(--a)':'var(--b)'})};
+ttInit();
+/* Hangman gallows */
+$('hmS').insertAdjacentHTML('beforebegin','<svg id="hmV" viewBox="0 0 120 110" width="110" height="100" style="float:right;fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round"><path d="M10 104h60M25 104V8h55M80 8v14"/><circle data-p="0" cx="80" cy="32" r="10"/><path data-p="1" d="M80 42v32"/><path data-p="2" d="M80 52l-14 14"/><path data-p="3" d="M80 52l14 14"/><path data-p="4" d="M80 74l-12 18"/><path data-p="5" d="M80 74l12 18"/></svg>');
+function hv(){document.querySelectorAll('#hmV [data-p]').forEach(function(p){p.style.display=+p.dataset.p<hmE?'':'none'})}
+new MutationObserver(hv).observe($('hmS'),{childList:true,characterData:true,subtree:true});hv();
+/* Tetris */
+var SH=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]],CL=['#22d3ee','#facc15','#a855f7','#3b82f6','#fb923c','#22c55e','#ef4444'],tx=$('te').getContext('2d'),TB,TP,TN,TS=0,TL=0,TV=1,TD=0,TA=0,TR=RAF(function(d){TA+=16.67*d;if(TA>=Math.max(90,750-(TV-1)*65)){TA=0;tdrop()}tdraw()});
+function pc(){var i=Math.random()*7|0;return{m:SH[i],c:i+1,x:3,y:0}}
+function hit(m,X,Y){return m.some(function(r,j){return r.some(function(v,i){return v&&(X+i<0||X+i>9||Y+j>19||(Y+j>=0&&TB[Y+j][X+i]))})})}
+function tinit(){TB=[];for(var i=0;i<20;i++)TB.push(Array(10).fill(0));TP=pc();TN=pc();TS=TL=TD=TA=0;TV=1}
+function tst(){tinit();window.AG='te';TR.stop();TR.hold=0;TR.start();sfx(520,.1)}
+function lock(){TP.m.forEach(function(r,j){r.forEach(function(v,i){if(v&&TP.y+j>=0)TB[TP.y+j][TP.x+i]=TP.c})});var n=0;for(var y=19;y>=0;y--)if(TB[y].every(Boolean)){TB.splice(y,1);TB.unshift(Array(10).fill(0));n++;y++}
+if(n){TS+=[0,100,300,500,800][n]*TV;TL+=n;TV=1+(TL/10|0);sfx(700+n*100,.15)}else sfx(200,.05);
+TP=TN;TN=pc();if(hit(TP.m,TP.x,TP.y)){TD=1;TR.stop();setHi('te',TS);sfx(110,.5);tdraw()}}
+function tdrop(){if(!hit(TP.m,TP.x,TP.y+1))TP.y++;else lock()}
+function tmv(k){if(TR.on&&!hit(TP.m,TP.x+k,TP.y)){TP.x+=k;tdraw()}}
+function trot(){if(!TR.on)return;var m=TP.m[0].map(function(_,i){return TP.m.map(function(r){return r[i]}).reverse()});[0,-1,1,-2,2].some(function(k){if(!hit(m,TP.x+k,TP.y)){TP.m=m;TP.x+=k;return true}});tdraw();sfx(440,.03)}
+function thd(){if(!TR.on)return;while(!hit(TP.m,TP.x,TP.y+1)){TP.y++;TS+=2}lock();tdraw()}
+function tsd(){if(TR.on){tdrop();TS++;TA=0;tdraw()}}
+function cell(x,X,Y,s,c){x.fillStyle=CL[c-1];x.fillRect(X,Y,s,s);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(X,Y,s,3);x.fillRect(X,Y,3,s);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(X,Y+s-3,s,3);x.fillRect(X+s-3,Y,3,s)}
+function tdraw(){var x=tx,i;x.fillStyle='#070a1c';x.fillRect(0,0,280,400);x.strokeStyle='rgba(120,140,255,.12)';for(i=1;i<10;i++){x.beginPath();x.moveTo(i*20,0);x.lineTo(i*20,400);x.stroke()}for(i=1;i<20;i++){x.beginPath();x.moveTo(0,i*20);x.lineTo(200,i*20);x.stroke()}
+TB.forEach(function(r,j){r.forEach(function(v,i){if(v)cell(x,i*20,j*20,20,v)})});
+if(!TD){var gy=TP.y;while(!hit(TP.m,TP.x,gy+1))gy++;x.strokeStyle=CL[TP.c-1];TP.m.forEach(function(r,j){r.forEach(function(v,i){if(v)x.strokeRect((TP.x+i)*20+1.5,(gy+j)*20+1.5,17,17)})});TP.m.forEach(function(r,j){r.forEach(function(v,i){if(v)cell(x,(TP.x+i)*20,(TP.y+j)*20,20,TP.c)})})}
+x.fillStyle='#9aa2c8';x.font='bold 11px system-ui';x.textAlign='left';x.fillText('NEXT',212,18);TN.m.forEach(function(r,j){r.forEach(function(v,i){if(v)cell(x,212+i*16,28+j*16,16,TN.c)})});
+[['SCORE',TS],['LINES',TL],['LEVEL',TV],['BEST',HS.te||0]].forEach(function(a,k){x.fillStyle='#9aa2c8';x.font='bold 11px system-ui';x.fillText(a[0],212,120+k*55);x.fillStyle='#fff';x.font='bold 18px system-ui';x.fillText(a[1],212,140+k*55)});
+if(!TR.on&&!TR.hold)ovl(x,200,400,TD?'GAME OVER':'TETRIS',TD?'Press ▶ New to retry':'Press ▶ New to start')}
+tinit();tdraw();IO($('te'),TR);
+$('tc').onclick=function(e){var k=e.target.dataset.k;window.AG='te';if(k=='go')tst();else({l:function(){tmv(-1)},r:function(){tmv(1)},rot:trot,d:tsd,h:thd})[k]&&({l:function(){tmv(-1)},r:function(){tmv(1)},rot:trot,d:tsd,h:thd})[k]()};
+/* Breakout */
+var bx=$('bo').getContext('2d'),B={},BR=RAF(bup);
+function bbuild(){B.br=[];for(var r=0;r<5;r++)for(var c=0;c<8;c++)B.br.push({x:8+c*38,y:36+r*18,r:r,a:1})}
+function bserve(){B.sv=1;B.bx=B.px+28;B.by=362}
+function binit(){B.s=0;B.l=3;B.v=1;B.px=132;B.k=0;B.over=0;bbuild();bserve()}
+function bgo(){window.AG='bo';if(!BR.on&&!BR.hold){binit();BR.start()}if(B.sv&&BR.on){B.sv=0;B.sp=Math.min(7,3.4+B.v*.35);var a=(Math.random()-.5)*.8;B.vx=B.sp*Math.sin(a);B.vy=-B.sp*Math.cos(a);sfx(500,.05)}}
+function bup(d){B.px=Math.max(0,Math.min(264,B.px+B.k*6*d));if(B.sv){B.bx=B.px+28;B.by=362;bdraw();return}
+B.bx+=B.vx*d;B.by+=B.vy*d;if(B.bx<5){B.bx=5;B.vx=Math.abs(B.vx)}if(B.bx>315){B.bx=315;B.vx=-Math.abs(B.vx)}if(B.by<5){B.by=5;B.vy=Math.abs(B.vy)}
+if(B.vy>0&&B.by+5>=370&&B.by+5<=382&&B.bx>=B.px-4&&B.bx<=B.px+60){var a=(B.bx-B.px-28)/32*1.05;B.vx=B.sp*Math.sin(a);B.vy=-B.sp*Math.cos(a);B.by=364;sfx(330,.05)}
+for(var i=0;i<B.br.length;i++){var b=B.br[i];if(b.a&&B.bx+5>b.x&&B.bx-5<b.x+34&&B.by+5>b.y&&B.by-5<b.y+14){b.a=0;B.s+=(5-b.r)*10;var ox=Math.min(B.bx+5-b.x,b.x+39-B.bx),oy=Math.min(B.by+5-b.y,b.y+19-B.by);if(ox<oy)B.vx=-B.vx;else B.vy=-B.vy;sfx(600+b.r*80,.06);break}}
+if(B.br.every(function(b){return!b.a})){B.v++;bbuild();bserve();sfx(900,.3)}
+if(B.by>410){B.l--;sfx(150,.3);if(B.l<=0){BR.stop();B.over=1;setHi('bo',B.s)}else bserve()}
+bdraw()}
+function bdraw(){var x=bx,C=['#ef4444','#fb923c','#facc15','#22c55e','#3b82f6'];x.fillStyle='#070a1c';x.fillRect(0,0,320,400);
+B.br.forEach(function(b){if(b.a){x.fillStyle=C[b.r];x.fillRect(b.x,b.y,34,14);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(b.x,b.y,34,3)}});
+x.fillStyle='#e5e7ff';x.fillRect(B.px,370,56,8);x.fillStyle='#5b8cff';x.fillRect(B.px,370,56,3);
+x.shadowColor='#fff';x.shadowBlur=10;x.fillStyle='#fff';x.beginPath();x.arc(B.bx,B.by,5,0,7);x.fill();x.shadowBlur=0;
+x.font='bold 13px system-ui';x.fillStyle='#cfe';x.textAlign='left';x.fillText('SCORE '+B.s+'  LV '+B.v,8,18);x.textAlign='right';x.fillText('♥'.repeat(Math.max(0,B.l)),312,18);
+if(!BR.on&&!BR.hold)ovl(x,320,400,B.over?'GAME OVER':'BREAKOUT',B.over?'Score '+B.s+' · click to retry':'Click or tap to play')}
+function bmx(cx){var r=$('bo').getBoundingClientRect();B.px=Math.max(0,Math.min(264,(cx-r.left)/r.width*320-28))}
+$('bo').addEventListener('mousemove',function(e){if(BR.on)bmx(e.clientX)});$('bo').addEventListener('touchmove',function(e){bmx(e.touches[0].clientX)},{passive:true});
+$('bo').addEventListener('pointerdown',function(e){if(BR.on)bmx(e.clientX);bgo()});binit();bdraw();IO($('bo'),BR);
+/* Flappy Byte */
+var fx=$('fl').getContext('2d'),F={y:190,v:0,p:[],s:0,d:0,t:0,gx:0},FR=RAF(fup);
+function finit(){F={y:190,v:0,p:[],s:0,d:0,t:0,gx:0}}
+function fup(d){F.v+=.38*d;F.y+=F.v*d;F.gx=(F.gx+2.4*d)%24;F.t+=d;if(!F.p.length||F.p[F.p.length-1].x<150)F.p.push({x:330,g:70+Math.random()*190,o:0});
+F.p.forEach(function(p){p.x-=2.4*d;if(!p.o&&p.x+52<80){p.o=1;F.s++;sfx(880,.06)}});if(F.p[0].x<-60)F.p.shift();
+var dead=F.y>372||F.y<-10;F.p.forEach(function(p){if(91>p.x&&69<p.x+52&&(F.y-10<p.g||F.y+10>p.g+110))dead=true});
+if(dead){FR.stop();F.d=1;F.dt=Date.now();sfx(120,.4);setHi('fl',F.s)}fdraw()}
+function fflap(){window.AG='fl';if(!FR.on&&!FR.hold){if(F.d&&Date.now()-F.dt<500)return;finit();FR.start()}F.v=-6.4;sfx(660,.05)}
+function fdraw(){var x=fx,g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,'#0b1240');g.addColorStop(1,'#3b2a7a');x.fillStyle=g;x.fillRect(0,0,320,400);
+F.p.forEach(function(p){x.fillStyle='#22a55a';x.fillRect(p.x,0,52,p.g);x.fillRect(p.x,p.g+110,52,300);x.fillStyle='#4ade80';x.fillRect(p.x-3,p.g-14,58,14);x.fillRect(p.x-3,p.g+110,58,14);x.fillStyle='rgba(0,0,0,.2)';x.fillRect(p.x+40,0,12,p.g);x.fillRect(p.x+40,p.g+124,12,300)});
+x.fillStyle='#2a1d55';x.fillRect(0,380,320,20);x.fillStyle='#4c3a95';for(var i=-24;i<320;i+=24)x.fillRect(i-F.gx,380,12,6);
+x.save();x.translate(80,F.y);x.rotate(Math.max(-.5,Math.min(1.2,F.v*.08)));x.fillStyle='#facc15';x.beginPath();x.arc(0,0,11,0,7);x.fill();x.fillStyle='#fb923c';x.fillRect(8,0,9,5);x.fillStyle='#fff';x.beginPath();x.arc(4,-4,4,0,7);x.fill();x.fillStyle='#000';x.fillRect(5,-5,2,2);x.fillStyle='#f59e0b';x.fillRect(-9,2+Math.sin(F.t*.6)*3,9,5);x.restore();
+x.fillStyle='#fff';x.font='bold 30px system-ui';x.textAlign='center';x.fillText(F.s,160,50);
+if(!FR.on&&!FR.hold)ovl(x,320,400,F.d?'GAME OVER':'FLAPPY BYTE',F.d?'Score '+F.s+' · best '+(HS.fl||0)+' · tap to retry':'Tap, click or press Space')}
+fdraw();IO($('fl'),FR);$('fl').addEventListener('pointerdown',fflap);
+/* keyboard */
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;var g=window.AG,k=e.key;
+if(g=='te'){var m={ArrowLeft:function(){tmv(-1)},ArrowRight:function(){tmv(1)},ArrowUp:trot,ArrowDown:tsd,' ':thd,Enter:function(){if(!TR.on&&!TR.hold)tst()}}[k];if(m){e.preventDefault();m()}}
+else if(g=='bo'){if(k=='ArrowLeft'||k=='a')B.k=-1;else if(k=='ArrowRight'||k=='d')B.k=1;else if(k==' '||k=='Enter')bgo();else return;e.preventDefault()}
+else if(g=='fl'&&(k==' '||k=='ArrowUp')){e.preventDefault();fflap()}});
+document.addEventListener('keyup',function(e){if(window.AG=='bo'&&/Arrow|^[ad]$/.test(e.key))B.k=0});
+})();
+</script>
+</body>
+</html>
